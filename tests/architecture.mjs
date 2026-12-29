@@ -203,6 +203,21 @@ for (const [width, height] of [
           await page.mouse.move(0, 0);
         }
         if (route === "/sobre") {
+          assert.equal(await page.locator(".about-symbol").count(), 1);
+          assert.equal(
+            await page.locator(".about-symbol h2").innerText(),
+            "Por que uma impressão digital",
+          );
+          assert.equal(
+            await page.locator(".about-symbol img").getAttribute("src"),
+            "/images/avatar-tessura.png",
+          );
+          assert.equal(
+            (await page.locator(".about-symbol p").innerText())
+              .split(/[.!?]+/)
+              .filter((s) => s.trim()).length,
+            3,
+          );
           assert.equal(await page.locator(".portrait-circle img").count(), 1);
           assert.equal(await page.locator(".about-principles li").count(), 3);
           assert.equal(await page.locator(".about-approach p").count(), 4);
@@ -211,6 +226,8 @@ for (const [width, height] of [
             await page.locator(".portrait-circle img").getAttribute("src"),
             "/images/leandro.jpg",
           );
+        } else {
+          assert.equal(await page.locator(".about-symbol").count(), 0);
         }
         if (width === 390 || width === 1440) {
           await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));

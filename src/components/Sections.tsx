@@ -132,6 +132,24 @@ export function About({ full = false }: { full?: boolean }) {
               </li>
             ))}
           </ul>
+          {full && (
+            <section
+              className="about-symbol reveal"
+              aria-labelledby="about-symbol-title"
+            >
+              <img
+                src={aboutCopy.symbol.image}
+                alt={aboutCopy.symbol.alt}
+                width="800"
+                height="800"
+                loading="lazy"
+              />
+              <div>
+                <h2 id="about-symbol-title">{aboutCopy.symbol.title}</h2>
+                <p>{aboutCopy.symbol.text}</p>
+              </div>
+            </section>
+          )}
           <div className="about-approach">
             <h2 className="reveal">Meu jeito de trabalhar</h2>
             {aboutCopy.approach.map((text) => (

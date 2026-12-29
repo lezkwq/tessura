@@ -38,6 +38,12 @@ export const aboutCopy = {
     "Fotos e dados reais",
     "Domínio no seu nome",
   ],
+  symbol: {
+    title: "Por que uma impressão digital",
+    text: "O símbolo da Tessura é uma impressão digital com o T no meio. É porque nenhum negócio é igual ao outro, então nenhum site aqui sai de modelo pronto. Eu monto cada um com as fotos e os dados reais do seu negócio, com a sua cara.",
+    image: "/images/avatar-tessura.png",
+    alt: "Símbolo da Tessura: impressão digital com a letra T e detalhe azul claro",
+  },
   approach: [
     "Começo pelas suas fotos e pelos dados reais do seu negócio. Nada de texto inventado, foto de banco ou modelo igual ao de todo mundo. Monto a demonstração, você vê no celular, a gente ajusta junto e você só paga se gostar.",
     "O site é feito primeiro para o celular, porque é lá que seu cliente pesquisa, compara e chama. O caminho até o WhatsApp fica curto: a pessoa entende o que você vende, confia no que viu e já chega na conversa falando o que procura.",
