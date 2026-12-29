@@ -43,18 +43,18 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
               recarregar ou fechar a aba. Ele só monta uma mensagem para abrir
               no seu próprio WhatsApp. Você decide se quer enviar.
             </p>
-            <h2>Quando você fala com a Tessura</h2>
+            <h2>Quando você fala comigo</h2>
             <p>
-              Se você enviar a mensagem, a Tessura recebe as informações que você
+              Se você enviar a mensagem, eu recebo as informações que você
               escolheu compartilhar para conversar sobre o seu site. Ao chamar
-              pelo WhatsApp ou Instagram, também valem as regras de
+              pelo WhatsApp, Instagram ou LinkedIn, também valem as regras de
               privacidade dessas plataformas.
             </p>
             <h2>Medição de visitas e cliques</h2>
             <p>
               A medição só é ativada depois que você aceita cookies e quando uma
               ferramenta estiver configurada. Ferramentas como Google Analytics
-              e Meta Pixel podem usar cookies de medição quando a Tessura ativar
+              e Meta Pixel podem usar cookies de medição quando o Leandro ativar
               tráfego pago. Os eventos previstos são visitas, cliques no
               WhatsApp, cliques em preço e conclusão do formulário, registrada
               apenas no clique final para abrir o WhatsApp. As respostas do
@@ -68,7 +68,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             <h2>Correção ou exclusão</h2>
             <p>
               Para pedir correção ou exclusão de informações que enviou em
-              conversa, fale com a Tessura pelo{" "}
+              conversa, fale com Leandro pelo{" "}
               <a href={directLink} target="_blank" rel="noopener noreferrer">
                 WhatsApp {site.phone}
               </a>{" "}
@@ -85,7 +85,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             </p>
             <h2>Quem atende você</h2>
             <p>
-              Tessura. Base em Gaspar, Santa Catarina, com
+              Leandro Rosa, da Tessura. Base em Gaspar, Santa Catarina, com
               atendimento online.
             </p>
           </>
@@ -110,7 +110,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             </p>
             <p>
               Cookies de medição podem ser usados por ferramentas como Google
-              Analytics e Meta Pixel, quando a Tessura as configurar para medir
+              Analytics e Meta Pixel, quando o Leandro as configurar para medir
               visitas e cliques de contato. Esses scripts só carregam depois do
               aceite. Sem identificadores configurados, nenhum script de medição
               é carregado.
@@ -132,7 +132,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             </p>
             <h2>Links para outras plataformas</h2>
             <p>
-              Ao abrir WhatsApp ou Instagram, você entra em outra
+              Ao abrir WhatsApp, Instagram ou LinkedIn, você entra em outra
               plataforma, que tem suas próprias regras de cookies. Leia também a{" "}
               <a href="/privacidade">página de privacidade</a>.
             </p>

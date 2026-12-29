@@ -22,7 +22,8 @@ const { site, plans, pages } = metadata;
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Tessura",
+  name: "Leandro Rosa",
+  brand: { "@type": "Brand", name: "Tessura" },
   url: site.canonical + "/",
   telephone: "+" + site.destination,
   description: site.description,
@@ -33,7 +34,7 @@ const schema = {
     addressCountry: "BR",
   },
   areaServed: { "@type": "Country", name: "Brasil" },
-  sameAs: [site.instagram],
+  sameAs: [site.instagram, site.linkedin],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Sites da Tessura",

@@ -13,8 +13,8 @@ export const deliverySummary = [
     icon: "conversation",
     items: [
       "Demonstração antes de pagar. Você só paga se gostar.",
-      "WhatsApp humano, direto com a Tessura, sem robô.",
-      "Hospedagem sem mensalidade e alterações com a Tessura, sem painel para aprender.",
+      "WhatsApp humano, direto comigo, sem robô.",
+      "Hospedagem sem mensalidade e alterações comigo, sem painel para aprender.",
     ],
   },
   {

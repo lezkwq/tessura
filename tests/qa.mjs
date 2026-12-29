@@ -265,14 +265,14 @@ await check(
       .waitFor();
     const href = await page
       .getByRole("link", {
-        name: "Enviar para o WhatsApp da Tessura",
+        name: "Enviar para o WhatsApp do Leandro",
         exact: true,
       })
       .getAttribute("href");
     const u = new URL(href);
     assert.equal(u.pathname, "/5547991557148");
     const expected =
-      "Oi, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
+      "Oi Leandro, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
     assert.equal(u.searchParams.get("text"), expected);
     await fs.writeFile(
       dir + "/mensagem-conferida.txt",
@@ -287,7 +287,7 @@ await check(
     const popupPromise = page.waitForEvent("popup");
     await page
       .getByRole("link", {
-        name: "Enviar para o WhatsApp da Tessura",
+        name: "Enviar para o WhatsApp do Leandro",
         exact: true,
       })
       .click();

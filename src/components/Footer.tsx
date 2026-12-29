@@ -16,7 +16,7 @@ export function Footer({
         <div className="footer-brand">
           <a className="brand" href="/">
             <span className="brand-mark">T</span>
-            <span>Tessura.</span>
+            <span>Leandro, da Tessura.</span>
           </a>
         </div>
         <nav className="footer-links" aria-label="Links rápidos">
@@ -36,7 +36,7 @@ export function Footer({
       </div>
       <div className="wrap footer-bottom">
         <p>
-          © {new Date().getFullYear()} Tessura · Gaspar, Santa
+          © {new Date().getFullYear()} Leandro Rosa · Tessura · Gaspar, Santa
           Catarina.
         </p>
         <div className="footer-legal">

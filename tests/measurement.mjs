@@ -78,7 +78,7 @@ try {
   const popup = page.waitForEvent("popup");
   await page
     .getByRole("link", {
-      name: "Enviar para o WhatsApp da Tessura",
+      name: "Enviar para o WhatsApp do Leandro",
       exact: true,
     })
     .click();

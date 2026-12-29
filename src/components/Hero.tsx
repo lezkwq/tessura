@@ -91,7 +91,7 @@ export function Portrait({
         src="/images/leandro.jpg"
         width="640"
         height="640"
-        alt={circle ? "Leandro Rosa, da Tessura" : "Responsável pela Tessura"}
+        alt="Leandro Rosa, da Tessura"
         loading={circle && !priority ? "lazy" : "eager"}
         fetchPriority={circle && !priority ? "auto" : "high"}
       />

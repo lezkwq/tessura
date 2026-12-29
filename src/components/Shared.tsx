@@ -7,6 +7,7 @@ export function SocialLinks() {
     <div className="social-links">
       {[
         ["Instagram", site.instagram, "instagram"],
+        ["LinkedIn", site.linkedin, "linkedin"],
         ["WhatsApp", directLink, "whatsapp"],
       ].map(([name, url, icon]) => (
         <a
@@ -84,7 +85,7 @@ export function WhatsAppButton({ hidden }: { hidden: boolean }) {
       href={directLink}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar direto no WhatsApp com a Tessura"
+      aria-label="Falar direto no WhatsApp com o Leandro"
       onClick={() => track("clique_whatsapp")}
     >
       <img src="/icons/whatsapp.svg" alt="" width="28" height="28" />

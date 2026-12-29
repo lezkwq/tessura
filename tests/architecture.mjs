@@ -170,7 +170,7 @@ for (const [width, height] of [
           );
           assert.equal(
             await page.locator(".hero .portrait img").getAttribute("alt"),
-            "Responsável pela Tessura",
+            "Leandro Rosa, da Tessura",
           );
           assert.equal(await page.locator(".portrait img").count(), 1);
           assert.equal(
@@ -270,7 +270,7 @@ for (const [route, name] of routes.filter(([route]) => route === "/")) {
         const url = new URL(href);
         assert.equal(url.pathname, "/5547991557148");
         const expected =
-          "Oi, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
+          "Oi Leandro, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
         assert.equal(url.searchParams.get("text"), expected);
         await page.waitForTimeout(400);
         await page
@@ -400,11 +400,11 @@ await check(
   async () => {
     const page = await open("/");
     const titles = {
-      "/": "Tessura | Sites para negócios locais",
-      "/trabalhos": "Trabalhos entregues | Tessura",
+      "/": "Leandro, da Tessura | Sites para negócios locais",
+      "/trabalhos": "Trabalhos entregues | Leandro, da Tessura",
       "/sobre": "Sobre o Leandro | Tessura",
-      "/privacidade": "Privacidade | Tessura",
-      "/cookies": "Cookies | Tessura",
+      "/privacidade": "Privacidade | Leandro, da Tessura",
+      "/cookies": "Cookies | Leandro, da Tessura",
     };
     for (const [route, title] of Object.entries(titles)) {
       const response = await page.goto(origin + route, {
