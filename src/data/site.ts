@@ -1,6 +1,6 @@
 export const site = {
   name: "Leandro, da Tessura",
-  canonical: "https://www.tessura.com.br",
+  canonical: "https://tessura.com.br",
   phone: "(47) 9155-7148",
   destination: "5547991557148",
   instagram: "https://instagram.com/tessura.studio",

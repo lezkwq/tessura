@@ -1,6 +1,7 @@
 import { nav } from "../data/site";
 import { SocialLinks } from "./Shared";
 import { navigationHref } from "../data/routes";
+import { Brand } from "./Brand";
 export function Footer({
   onCookies,
   path = "/",
@@ -14,10 +15,7 @@ export function Footer({
     <footer className="footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <a className="brand" href="/">
-            <span className="brand-mark">T</span>
-            <span>Leandro, da Tessura.</span>
-          </a>
+          <Brand />
         </div>
         <nav className="footer-links" aria-label="Links rápidos">
           <h2>Explore</h2>
@@ -35,10 +33,7 @@ export function Footer({
         </div>
       </div>
       <div className="wrap footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Leandro Rosa · Tessura · Gaspar, Santa
-          Catarina.
-        </p>
+        <p>© {new Date().getFullYear()} Tessura · Gaspar, Santa Catarina.</p>
         <div className="footer-legal">
           <a href="/privacidade">Privacidade</a>
           <a href="/cookies">Cookies</a>

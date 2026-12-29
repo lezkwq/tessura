@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-29T16:20:11.758Z",
+  "results": [
+    {
+      "name": "Assinaturas transparentes, máscara idêntica e detalhe azul preservado",
+      "result": "PASS"
+    },
+    {
+      "name": "Avatar, Apple e favicons opacos; OG 1200×630",
+      "result": "PASS"
+    },
+    {
+      "name": "Busca no projeto inteiro sem o domínio antigo",
+      "result": "PASS"
+    },
+    {
+      "name": "Topo, rodapé e menu em 390px sem bloco antigo nem nome pessoal",
+      "result": "PASS"
+    },
+    {
+      "name": "Topo, rodapé e menu em 1440px sem bloco antigo nem nome pessoal",
+      "result": "PASS"
+    },
+    {
+      "name": "Canonical, OG, Twitter, JSON-LD, sitemap e favicons com domínio sem prefixo",
+      "result": "PASS"
+    }
+  ]
+}

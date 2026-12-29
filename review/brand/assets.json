@@ -1,0 +1,48 @@
+{
+  "method": "Transformações determinísticas das quatro imagens enviadas; sem geração ou redesenho.",
+  "horizontal": {
+    "sourceImage": 1,
+    "left": 430,
+    "top": 275,
+    "width": 1433,
+    "height": 525,
+    "accent": [
+      43,
+      146,
+      241
+    ],
+    "outputs": [
+      "images/logo-tessura.png",
+      "images/logo-tessura-branca.png"
+    ],
+    "alphaMaskIdentical": true
+  },
+  "avatar": {
+    "sourceImage": 2,
+    "size": 800,
+    "appleTouchSize": 180,
+    "opaque": true
+  },
+  "sharing": {
+    "sourceImage": 3,
+    "width": 1200,
+    "height": 630,
+    "fit": "cover",
+    "position": "centre"
+  },
+  "favicon": {
+    "sourceImage": 4,
+    "crop": {
+      "left": 202,
+      "top": 202,
+      "width": 1197,
+      "height": 1197
+    },
+    "sizes": [
+      16,
+      32,
+      192
+    ],
+    "opaque": true
+  }
+}

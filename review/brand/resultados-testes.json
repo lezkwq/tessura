@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-29T16:16:59.557Z",
+  "results": [
+    {
+      "name": "Consentimento: nenhuma medição antes do aceite; recusa persistida",
+      "result": "PASS"
+    },
+    {
+      "name": "Aceite e alteração de preferência sem identificadores",
+      "result": "PASS"
+    },
+    {
+      "name": "Todas as âncoras e links possuem destino; apenas quatro projetos",
+      "result": "PASS"
+    },
+    {
+      "name": "Todas as imagens locais carregam, inclusive galeria",
+      "result": "PASS"
+    },
+    {
+      "name": "Hover, galeria, foco preso, próximo projeto e Esc com retorno de foco",
+      "result": "PASS"
+    },
+    {
+      "name": "FAQ abre uma resposta por vez e fecha pelo mesmo botão",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário: vazio bloqueado, teclado, voltar preserva resposta",
+      "result": "PASS"
+    },
+    {
+      "name": "Preço pré-seleciona e pula pergunta já respondida nos quatro botões",
+      "result": "PASS"
+    },
+    {
+      "name": "Caminho demonstração: resumo e texto WhatsApp decodificado exato sem envio",
+      "result": "PASS"
+    },
+    {
+      "name": "Caminhos conversar e ainda não é meu momento",
+      "result": "PASS"
+    },
+    {
+      "name": "Celular: menu, Esc, destino, primeiro toque, segundo toque e galeria",
+      "result": "PASS"
+    },
+    {
+      "name": "Movimento reduzido: sem rede, zoom, inclinação ou transições",
+      "result": "PASS"
+    },
+    {
+      "name": "Rotas diretas, 404 real, metadados, arquivos de imagem e HTML sem JavaScript",
+      "result": "PASS"
+    },
+    {
+      "name": "Nenhum erro JavaScript no navegador",
+      "result": "PASS"
+    }
+  ],
+  "errors": []
+}

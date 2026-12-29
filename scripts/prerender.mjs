@@ -57,7 +57,7 @@ for (const [route, { title, description }] of Object.entries(pages)) {
         ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
         : "",
     );
-  const url = "https://www.tessura.com.br" + route;
+  const url = "https://tessura.com.br" + route;
   html = html
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]+/, `$1${url}`)
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]+/, `$1${url}`)
@@ -87,7 +87,7 @@ for (const [route, { title, description }] of Object.entries(pages)) {
 await fs.writeFile(
   "dist/robots.txt",
   published
-    ? "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.tessura.com.br/sitemap.xml\n"
+    ? "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://tessura.com.br/sitemap.xml\n"
     : "User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n",
 );
 await fs.writeFile(

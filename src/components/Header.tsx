@@ -1,6 +1,7 @@
 import { nav } from "../data/site";
 import { SocialLinks, useModal } from "./Shared";
 import { navigationHref } from "../data/routes";
+import { Brand } from "./Brand";
 export function Header({
   open,
   setOpen,
@@ -18,16 +19,7 @@ export function Header({
     <>
       <header className="header">
         <div className="header-inner">
-          <a
-            href="/"
-            className="brand"
-            aria-label="Leandro Rosa, Tessura. Página principal"
-          >
-            <span className="brand-mark">T</span>
-            <span className="brand-name">
-              LEANDRO ROSA<small>TESSURA</small>
-            </span>
-          </a>
+          <Brand />
           <nav className="desktop-nav" aria-label="Menu principal">
             {nav.map(([label, id]) => (
               <a
@@ -65,7 +57,7 @@ export function Header({
           aria-label="Menu de navegação"
         >
           <div className="menu-top">
-            <span className="brand-mark">T</span>
+            <Brand onClick={() => setOpen(false)} />
             <button className="close-button" onClick={() => setOpen(false)}>
               Fechar <span aria-hidden="true">×</span>
             </button>

@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "canvasFramesDiffer": true,
+  "overlayOpacity": [
+    0.257311,
+    0.924665,
+    1
+  ],
+  "nativeBackClosesGallery": true,
+  "sizes": [
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "ctaBottom": 578.84375
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "ctaBottom": 537.09375
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430,
+      "ctaBottom": 550.546875
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "ctaBottom": 420.921875
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "ctaBottom": 586.90625
+    }
+  ]
+}

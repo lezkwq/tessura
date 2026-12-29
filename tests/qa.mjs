@@ -406,7 +406,7 @@ await check(
       assert.equal(await page.locator("h1").count(), 1);
       assert.equal(
         await page.locator("link[rel=canonical]").getAttribute("href"),
-        "https://www.tessura.com.br" +
+        "https://tessura.com.br" +
           (route === "/pagina-inexistente"
             ? "/404"
             : route.replace(/\/$/, "") || "/"),

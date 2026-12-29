@@ -240,36 +240,11 @@ p:last-child {
   gap: 30px;
 }
 .brand {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
-}
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: var(--accent);
-  color: var(--navy-900);
-  border-radius: 2px;
-  font-size: 31px;
-  font-weight: 800;
-  line-height: 1;
-}
-.brand-name {
-  font-size: 0.88rem;
-  letter-spacing: 0.15em;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.brand-name small {
-  display: block;
-  font-size: 0.56rem;
-  letter-spacing: 0.28em;
-  margin-top: 6px;
-  opacity: 0.8;
 }
 .desktop-nav {
   display: flex;
@@ -1601,18 +1576,6 @@ p:last-child {
     padding-inline: 20px;
     gap: 15px;
   }
-  .brand-name {
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-  }
-  .brand-name small {
-    font-size: 0.5rem;
-  }
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    font-size: 28px;
-  }
   .section {
     padding-block: 72px;
   }
@@ -2360,7 +2323,6 @@ p:last-child {
   }
 }
 
-
 /* Correção de leitura e conversão: menos texto, ações sempre em pílula. */
 a {
   text-decoration: none;
@@ -2889,5 +2851,17 @@ a {
   .about-services h2 {
     font-size: 1.45rem;
     text-align: left;
+  }
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .brand-logo {
+    height: 32px;
   }
 }

@@ -415,11 +415,11 @@ await check(
       assert.equal(await page.title(), title);
       assert.equal(
         await page.locator("link[rel=canonical]").getAttribute("href"),
-        "https://www.tessura.com.br" + route,
+        "https://tessura.com.br" + route,
       );
       assert.equal(
         await page.locator('meta[property="og:url"]').getAttribute("content"),
-        "https://www.tessura.com.br" + route,
+        "https://tessura.com.br" + route,
       );
       assert.equal(
         await page.locator('meta[property="og:title"]').getAttribute("content"),
@@ -427,7 +427,7 @@ await check(
       );
       assert.equal(
         await page.locator('meta[property="og:image"]').getAttribute("content"),
-        "https://www.tessura.com.br/images/og-tessura.jpg",
+        "https://tessura.com.br/images/og-tessura.jpg",
       );
       assert(
         (await page.locator("meta[name=description]").getAttribute("content"))
@@ -443,7 +443,7 @@ await check(
     assert.equal((sitemap.match(/<url>/g) || []).length, 5);
     for (const route of Object.keys(titles))
       assert(
-        sitemap.includes("<loc>https://www.tessura.com.br" + route + "</loc>"),
+        sitemap.includes("<loc>https://tessura.com.br" + route + "</loc>"),
       );
     const noJS = await browser.newContext({ javaScriptEnabled: false });
     for (const route of ["/trabalhos", "/sobre"]) {
