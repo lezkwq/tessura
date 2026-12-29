@@ -29,6 +29,6 @@ Os 20 JPGs existem e foram conferidos no servidor. Logos originais transparentes
 
 Foto real em `public/images/leandro.jpg`; identificadores de Google Analytics e Meta Pixel; domínio, DNS e redirecionamento na hospedagem. Na publicação autorizada, ativar indexação e informar a data real de publicação no sitemap. Depoimento só se Leandro fornecer um real e autorizado.
 
-Commit e push na main foram autorizados posteriormente nesta conversa. O estado confirmado do envio está na resposta final; este relatório registra a revisão anterior ao envio. Nenhum comando de deploy ou publicação foi executado.
+Commit e push na `main` autorizados posteriormente pelo Leandro e executados. Código enviado em [493e22c](https://github.com/lezkwq/tessura/commit/493e22c), no repositório [lezkwq/tessura](https://github.com/lezkwq/tessura). Nenhum comando de deploy ou publicação foi executado.
 
 Capturas principais e resultados em `review/`. Detalhes de execução em [README.md](README.md).

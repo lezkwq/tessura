@@ -1,6 +1,6 @@
 # Tessura — prévia local
 
-Site estático em React, Vite e TypeScript, com CSS próprio e HTML pré-renderizado. Nenhum backend, envio automático de mensagem, commit, push ou publicação.
+Site estático em React, Vite e TypeScript, com CSS próprio e HTML pré-renderizado. Sem backend ou envio automático de mensagens. Commit e push na `main` foram autorizados posteriormente pelo Leandro e executados em [lezkwq/tessura](https://github.com/lezkwq/tessura). Nenhum comando de deploy ou publicação foi executado.
 
 ## Abrir a versão pronta
 
