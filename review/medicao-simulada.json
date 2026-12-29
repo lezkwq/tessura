@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "note": "Identificadores simulados somente no build isolado de testes. Scripts e WhatsApp interceptados; nenhum dado enviado.",
+  "scripts": [
+    "https://www.googletagmanager.com/gtag/js?id=G-TEST123",
+    "https://connect.facebook.net/en_US/fbevents.js"
+  ],
+  "events": [
+    [
+      "event",
+      "clique_preco",
+      {
+        "opcao": "Página única, R$ 997"
+      }
+    ],
+    [
+      "event",
+      "conclusao_formulario",
+      {}
+    ],
+    [
+      "event",
+      "clique_whatsapp",
+      {}
+    ]
+  ]
+}
