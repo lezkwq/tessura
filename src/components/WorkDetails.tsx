@@ -22,16 +22,43 @@ export function WorkDetails() {
               </a>
             </div>
             <div className="work-detail-grid">
-              <figure className="reveal">
-                <img
-                  src={`/images/projects/${project.id}-desktop.jpg`}
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  alt={`Página inicial do site ${project.name} no computador`}
-                />
-              </figure>
+              <div className="work-detail-media">
+                <figure className="reveal">
+                  <img
+                    src={`/images/projects/${project.id}-desktop.jpg`}
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    alt={`Página inicial do site ${project.name} no computador`}
+                  />
+                  <figcaption>Site no computador</figcaption>
+                </figure>
+                <figure className="reveal">
+                  <img
+                    src={`/images/projects/${project.id}-mobile.jpg`}
+                    width="390"
+                    height="844"
+                    loading="lazy"
+                    alt={`Página inicial do site ${project.name} no celular`}
+                  />
+                  <figcaption>Site no celular, onde o cliente chama</figcaption>
+                </figure>
+                <figure className="reveal">
+                  <img
+                    src={`/images/projects/${project.id}-interna-1.jpg`}
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    alt={`Seção interna do site ${project.name}`}
+                  />
+                  <figcaption>Seção interna do site</figcaption>
+                </figure>
+              </div>
               <div className="work-detail-story">
+                <p className="work-detail-lead reveal">{project.title}</p>
+                <p className="work-detail-summary reveal">
+                  {project.description}
+                </p>
                 {[
                   "O que o negócio precisava",
                   "O que o site apresenta",

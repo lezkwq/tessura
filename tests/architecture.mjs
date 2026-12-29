@@ -157,7 +157,8 @@ for (const [width, height] of [
           assert.equal(await page.locator("main>.delivery-summary").count(), 1);
           assert.equal(await page.locator("main>.how-it-works").count(), 1);
           assert.equal(await page.locator(".process-step").count(), 3);
-          assert.equal(await page.locator(".delivery-item").count(), 4);
+          assert.equal(await page.locator(".service-grid article").count(), 3);
+          assert.equal(await page.locator(".service-grid li").count(), 9);
           assert.equal(await page.locator("#sobre").count(), 0);
           assert(!(await page.locator("main").innerText()).includes("Prazer, eu sou o Leandro"));
           assert(!(await page.locator("main").innerText()).includes("Conheça o que já está no ar"));
@@ -187,6 +188,7 @@ for (const [width, height] of [
         if (route === "/trabalhos") {
           assert.equal(await page.locator(".project-item").count(), 4);
           assert.equal(await page.locator(".work-detail").count(), 4);
+          assert.equal(await page.locator(".work-detail-media figure").count(), 12);
           assert.equal(await page.locator(".live-site-link").count(), 4);
           for (const id of [
             "sitio-paraiso",
@@ -203,6 +205,8 @@ for (const [width, height] of [
         if (route === "/sobre") {
           assert.equal(await page.locator(".portrait-circle img").count(), 1);
           assert.equal(await page.locator(".about-principles li").count(), 3);
+          assert.equal(await page.locator(".about-approach p").count(), 4);
+          assert.equal(await page.locator(".about-service-grid article").count(), 4);
           assert.equal(
             await page.locator(".portrait-circle img").getAttribute("src"),
             "/images/leandro.jpg",

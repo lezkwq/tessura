@@ -29,12 +29,23 @@ export function DeliverySummary() {
   return (
     <section id="entrega" className="section section-dark delivery-summary">
       <div className="wrap">
-        <h2 className="reveal">O que você recebe</h2>
-        <div className="delivery-grid">
+        <div className="center-intro">
+          <h2 className="reveal">O que você recebe</h2>
+          <p className="lead-serif reveal">
+            O essencial para seu cliente entender seu negócio, confiar e chamar
+            você.
+          </p>
+        </div>
+        <div className="service-grid">
           {deliverySummary.map((item) => (
-            <article className="delivery-item reveal" key={item.title}>
+            <article className="reveal" key={item.title}>
               <LineIcon type={item.icon} />
               <h3>{item.title}</h3>
+              <ul>
+                {item.items.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
@@ -121,6 +132,25 @@ export function About({ full = false }: { full?: boolean }) {
               </li>
             ))}
           </ul>
+          <div className="about-approach">
+            <h2 className="reveal">Meu jeito de trabalhar</h2>
+            {aboutCopy.approach.map((text) => (
+              <p className="reveal" key={text}>
+                {text}
+              </p>
+            ))}
+          </div>
+          <div className="about-services">
+            <h2 className="reveal">O que eu faço</h2>
+            <div className="about-service-grid">
+              {aboutCopy.services.map(([title, text]) => (
+                <article className="reveal" key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
           <p className="about-location reveal">{aboutCopy.location}</p>
           <div className="about-actions">
             <a className="button button-price" href="/trabalhos">

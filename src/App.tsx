@@ -126,7 +126,10 @@ export function App({ path = "/" }: { path?: string }) {
             </>
           ) : route === "/trabalhos" ? (
             <>
-              <PageIntro title="Trabalhos entregues" />
+              <PageIntro
+                title="Trabalhos entregues"
+                description="Sites reais, de negócios reais, já no ar. Toque em um trabalho para ver como ele ficou no celular e no computador, o que o site apresenta e como o cliente chega até a conversa no WhatsApp."
+              />
               <Projects onOpen={openGallery} page />
               <WorkDetails />
             </>
