@@ -14,8 +14,11 @@ export function WorkDetails() {
                 {project.niche} · {project.city}
               </p>
               <h2>{project.name}</h2>
-              <a className="detail-anchor" href={"#detalhe-" + project.id}>
-                Detalhes deste trabalho
+              <a
+                className="button button-price detail-anchor"
+                href={"#detalhe-" + project.id}
+              >
+                Detalhes
               </a>
             </div>
             <div className="work-detail-grid">
@@ -27,7 +30,6 @@ export function WorkDetails() {
                   loading="lazy"
                   alt={`Página inicial do site ${project.name} no computador`}
                 />
-                <figcaption>Site entregue · versão de computador</figcaption>
               </figure>
               <div className="work-detail-story">
                 {[
@@ -41,7 +43,7 @@ export function WorkDetails() {
                   </div>
                 ))}
                 <a
-                  className="live-site-link"
+                  className="button button-price live-site-link"
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"

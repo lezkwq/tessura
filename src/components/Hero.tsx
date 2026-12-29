@@ -104,14 +104,12 @@ export function Hero() {
       <Network />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Leandro, da Tessura.</p>
           <h1 id="hero-title">
             Eu monto o site do seu negócio. <span>Você só paga se gostar.</span>
           </h1>
           <p className="lead-serif hero-support">
-            Trabalho com sites há 4 anos para negócios locais. Monto a
-            demonstração com suas fotos e seus dados reais, feita primeiro para
-            o celular e pronta para seu cliente chamar você no WhatsApp.
+            Site feito para o celular, com seu cliente chamando direto no
+            WhatsApp.
           </p>
           <div className="hero-actions">
             <a className="button button-light" href="#contato">
@@ -121,10 +119,6 @@ export function Hero() {
               Ver trabalhos
             </a>
           </div>
-          <p className="trust-line">
-            Demonstração antes de pagar. Sem mensalidade de hospedagem. Domínio
-            no seu nome.
-          </p>
         </div>
         <Portrait />
       </div>

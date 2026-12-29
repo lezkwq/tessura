@@ -140,7 +140,7 @@ for (const [width, height] of [
         assert(metrics.scrollWidth <= metrics.width);
         assert.deepEqual(metrics.duplicateIds, []);
         assert.equal(await page.locator("h1").count(), 1);
-        assert.equal(await page.locator(".lead-form").count(), 1);
+        assert.equal(await page.locator(".lead-form").count(), route === "/" ? 1 : 0);
         const nav = await page
           .locator(width < 900 ? ".desktop-nav a" : ".desktop-nav a")
           .evaluateAll((xs) =>
@@ -152,9 +152,15 @@ for (const [width, height] of [
         );
         assert.equal(nav[0][1], "/trabalhos");
         assert.equal(nav[1][1], "/sobre");
-        assert.equal(nav[4][1], "#contato");
+        assert.equal(nav[4][1], route === "/" ? "#contato" : "/#contato");
         if (route === "/") {
           assert.equal(await page.locator("main>.delivery-summary").count(), 1);
+          assert.equal(await page.locator("main>.how-it-works").count(), 1);
+          assert.equal(await page.locator(".process-step").count(), 3);
+          assert.equal(await page.locator(".delivery-item").count(), 4);
+          assert.equal(await page.locator("#sobre").count(), 0);
+          assert(!(await page.locator("main").innerText()).includes("Prazer, eu sou o Leandro"));
+          assert(!(await page.locator("main").innerText()).includes("Conheça o que já está no ar"));
           assert.equal(
             await page
               .locator("main>.services,main>.deliverables,main>.process")
@@ -165,7 +171,7 @@ for (const [width, height] of [
             await page.locator(".hero .portrait img").getAttribute("alt"),
             "Leandro Rosa, da Tessura",
           );
-          assert.equal(await page.locator(".portrait img").count(), 2);
+          assert.equal(await page.locator(".portrait img").count(), 1);
           assert.equal(
             await page
               .locator(".hero .portrait img")
@@ -196,7 +202,7 @@ for (const [width, height] of [
         }
         if (route === "/sobre") {
           assert.equal(await page.locator(".portrait-circle img").count(), 1);
-          assert.equal(await page.locator(".about-approach").count(), 1);
+          assert.equal(await page.locator(".about-principles li").count(), 3);
           assert.equal(
             await page.locator(".portrait-circle img").getAttribute("src"),
             "/images/leandro.jpg",
@@ -236,7 +242,7 @@ await check(
     );
   },
 );
-for (const [route, name] of routes) {
+for (const [route, name] of routes.filter(([route]) => route === "/")) {
   for (const [width, height] of [
     [390, 844],
     [1440, 900],
@@ -301,7 +307,7 @@ for (const [route, name] of routes) {
     );
 }
 await check(
-  "Escolha de preço preservada ao navegar da principal para Sobre e Trabalhos",
+  "Escolha de preço preservada ao voltar de Sobre e Trabalhos para o formulário",
   async () => {
     const page = await open("/");
     await page
@@ -318,6 +324,7 @@ await check(
     await page.locator(".desktop-nav a").nth(1).click();
     await page.waitForURL("**/sobre?opcao=institucional");
     await page.locator(".desktop-nav .nav-contact").click();
+    await page.waitForURL("**/?opcao=institucional#contato");
     for (const text of ["Ana", "Espaço Jardim", "Belém, Pará"])
       await value(page, text);
     await page
@@ -338,6 +345,8 @@ await check(
     );
     await page.locator(".desktop-nav a").first().click();
     await page.waitForURL("**/trabalhos?opcao=institucional");
+    await page.locator(".desktop-nav .nav-contact").click();
+    await page.waitForURL("**/?opcao=institucional#contato");
     for (const text of ["Ana", "Espaço Jardim", "Belém, Pará"])
       await value(page, text);
     await page
@@ -360,7 +369,7 @@ await check(
   },
 );
 await check(
-  "Menu móvel: cinco destinos corretos e contato na página atual",
+  "Menu móvel: cinco destinos corretos e contato na página principal",
   async () => {
     const page = await open("/sobre", 390, 844);
     await page.getByRole("button", { name: "Abrir menu" }).tap();
@@ -372,13 +381,13 @@ await check(
       "/sobre",
       "/#precos",
       "/#duvidas",
-      "#contato",
+      "/#contato",
     ]);
     await capture(page, "menu-sobre-390.png");
     await page.locator(".mobile-menu nav a").last().tap();
     assert.equal(await page.locator(".mobile-menu").count(), 0);
     await page.waitForTimeout(600);
-    assert(page.url().endsWith("/sobre#contato"));
+    assert(page.url().endsWith("/#contato"));
     await page.context().close();
   },
 );
@@ -437,7 +446,11 @@ await check(
       const p = await noJS.newPage();
       await p.goto(origin + route);
       assert.equal(await p.locator("h1").count(), 1);
-      assert((await p.locator("main").innerText()).includes("Vamos montar"));
+      assert(
+        (await p.locator("main").innerText()).includes(
+          route === "/trabalhos" ? "Trabalhos entregues" : "Prazer, eu sou o Leandro",
+        ),
+      );
       await p.close();
     }
     await noJS.close();

@@ -4,57 +4,51 @@ import { deliverySummary, aboutCopy } from "../data/summary";
 import { LineIcon } from "./Shared";
 import { Portrait } from "./Hero";
 
+export function HowItWorks() {
+  return (
+    <section id="como-funciona" className="section how-it-works">
+      <div className="wrap">
+        <h2 className="reveal">Como funciona</h2>
+        <ol className="process-steps">
+          {processSteps.map(([title, text], i) => (
+            <li className="process-step reveal" key={title}>
+              <span className="step-number" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function DeliverySummary() {
   return (
     <section id="entrega" className="section section-dark delivery-summary">
       <div className="wrap">
-        <div className="center-intro">
-          <h2 className="reveal">O que você recebe</h2>
-          <p className="lead-serif reveal">
-            O essencial para seu cliente entender seu negócio, confiar e chamar
-            você.
-          </p>
-        </div>
-        <div className="service-grid">
+        <h2 className="reveal">O que você recebe</h2>
+        <div className="delivery-grid">
           {deliverySummary.map((item) => (
-            <article className="reveal" key={item.title}>
+            <article className="delivery-item reveal" key={item.title}>
               <LineIcon type={item.icon} />
               <h3>{item.title}</h3>
-              <ul>
-                {item.items.map((text) => (
-                  <li key={text}>{text}</li>
-                ))}
-              </ul>
             </article>
           ))}
-        </div>
-        <div className="summary-process">
-          <h3 className="reveal">Como funciona, em poucas etapas</h3>
-          <ol>
-            {processSteps.map(([title], i) => (
-              <li className="reveal" key={title}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                {title}
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>
   );
 }
+
 export function Pricing({ onChoose }: { onChoose: (v: string) => void }) {
   return (
     <section id="precos" className="section pricing">
       <div className="wrap">
         <div className="section-intro">
-          <p className="eyebrow ink-eyebrow reveal">Sem esconder o valor</p>
           <h2 className="reveal">Investimento</h2>
-          <p className="lead-serif reveal">
-            Preço aberto para você decidir sem perder tempo. Se não souber qual
-            opção serve para o seu negócio, responde o formulário que eu te digo
-            com sinceridade.
-          </p>
         </div>
         <div className="pricing-grid">
           {plans.map((p, i) => (
@@ -85,13 +79,16 @@ export function Pricing({ onChoose }: { onChoose: (v: string) => void }) {
         </div>
         <div className="choose-help reveal">
           <div>
-            <h3>Não sabe qual faz sentido?</h3>
+            <h3>Não sabe qual escolher?</h3>
             <p>
-              Responde o formulário que eu analiso seu negócio e te digo qual
-              opção serve, mesmo que seja a mais barata.
+              Me conta como seu negócio vende hoje. Eu indico a opção que faz
+              sentido, mesmo que seja a mais barata.
             </p>
           </div>
-          <button className="text-button" onClick={() => onChoose(helpOption)}>
+          <button
+            className="button button-navy"
+            onClick={() => onChoose(helpOption)}
+          >
             Me ajuda a escolher
           </button>
         </div>
@@ -99,6 +96,7 @@ export function Pricing({ onChoose }: { onChoose: (v: string) => void }) {
     </section>
   );
 }
+
 export function About({ full = false }: { full?: boolean }) {
   return (
     <section
@@ -109,56 +107,41 @@ export function About({ full = false }: { full?: boolean }) {
       <div className="about-band section-dark" />
       <div className="wrap about-content">
         <Portrait circle priority={full} />
-        {full ? (
-          <h1 id="about-title" className="reveal">
-            {aboutCopy.title}
-          </h1>
-        ) : (
-          <h2 id="about-title" className="reveal">
-            {aboutCopy.title}
-          </h2>
-        )}
+        <h1 id="about-title" className="reveal">
+          {aboutCopy.title}
+        </h1>
         <span className="blue-rule" />
         <div className="about-text">
           <p className="lead-serif reveal">{aboutCopy.opening}</p>
           <p className="reveal">{aboutCopy.body}</p>
-          {full && (
-            <div className="about-approach">
-              <h2 className="reveal">Meu jeito de trabalhar</h2>
-              {aboutCopy.approach.map((text) => (
-                <p className="reveal" key={text}>
-                  {text}
-                </p>
-              ))}
-            </div>
-          )}
+          <ul className="about-principles" aria-label="Meu jeito de trabalhar">
+            {aboutCopy.principles.map((text) => (
+              <li className="reveal" key={text}>
+                {text}
+              </li>
+            ))}
+          </ul>
           <p className="about-location reveal">{aboutCopy.location}</p>
-          {full ? (
-            <div className="about-actions">
-              <a className="button button-navy" href="/trabalhos">
-                Ver trabalhos
-              </a>
-              <a className="button button-price" href="#contato">
-                Quero meu site
-              </a>
-            </div>
-          ) : (
-            <p className="about-more">
-              <a href="/sobre">Conheça melhor o Leandro</a>
-            </p>
-          )}
+          <div className="about-actions">
+            <a className="button button-price" href="/trabalhos">
+              Ver trabalhos
+            </a>
+            <a className="button button-navy" href="/#contato">
+              Quero meu site
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
 export function Faq() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="duvidas" className="section faq-section">
       <div className="wrap faq-layout">
         <div>
-          <p className="eyebrow ink-eyebrow reveal">Antes de começar</p>
           <h2 className="reveal">
             Dúvidas
             <br className="desktop-break" /> frequentes

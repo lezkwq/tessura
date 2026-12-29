@@ -29,7 +29,12 @@ export function ProjectCard({
     <article className="project-item reveal">
       <div
         ref={ref}
-        className={"project-card " + (revealed ? "is-revealed" : "")}
+        className={
+          "project-card project-card-" +
+          project.id +
+          " " +
+          (revealed ? "is-revealed" : "")
+        }
         onPointerDown={(e) => {
           start.current = { x: e.clientX, y: e.clientY };
         }}
@@ -129,11 +134,7 @@ export function Projects({
         {page && <h2 className="sr-only">Sites entregues</h2>}
         {!page && (
           <div className="section-intro">
-            <p className="eyebrow ink-eyebrow reveal">
-              Sites reais. Negócios reais.
-            </p>
-            <h2 className="reveal">Trabalhos entregues.</h2>
-            <p className="lead-serif reveal">Conheça o que já está no ar.</p>
+            <h2 className="reveal">Trabalhos entregues</h2>
           </div>
         )}
         <div className="project-grid">
@@ -149,7 +150,9 @@ export function Projects({
         </div>
         {!page && (
           <p className="all-projects-link">
-            <a href="/trabalhos">Ver todos os trabalhos</a>
+            <a className="button button-price" href="/trabalhos">
+              Ver todos os trabalhos
+            </a>
           </p>
         )}
       </div>
@@ -215,7 +218,6 @@ export function ProjectGallery({
           <p className="eyebrow ink-eyebrow">
             {project.niche} · {project.city}
           </p>
-          <p className="project-tags">Site · WhatsApp</p>
           {pics.map(([suffix, label], i) => (
             <figure
               key={project.id + suffix}
@@ -255,7 +257,12 @@ export function ProjectGallery({
             <button className="button button-navy" onClick={onNext}>
               Próximo trabalho <span aria-hidden="true">→</span>
             </button>
-            <a href={project.url} target="_blank" rel="noopener noreferrer">
+            <a
+              className="button button-price"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Abrir site no ar
             </a>
           </div>

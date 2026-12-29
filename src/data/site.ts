@@ -25,11 +25,11 @@ export const plans = [
     label: "Página única, R$ 997",
     price: "997",
     installment: "12 vezes de R$ 99 no cartão",
-    description: "Para landing page de anúncio e site direto para o WhatsApp.",
+    description: "Para anunciar e receber cliente no WhatsApp.",
     payment:
-      "Entrada de R$ 497 depois de aprovar a demonstração e R$ 500 na entrega.",
+      "R$ 497 após aprovar a demonstração. R$ 500 na entrega.",
     details:
-      "Página completa, fotos e dados reais, botão de WhatsApp, solicitação de orçamento, domínio no primeiro ano, hospedagem sem mensalidade e configuração para Google e IA.",
+      "Fotos reais, WhatsApp, domínio no primeiro ano e Google e IA configurados.",
     button: "Quero a página única",
   },
   {
@@ -38,11 +38,11 @@ export const plans = [
     price: "1.997",
     installment: "12 vezes de R$ 199 no cartão",
     description:
-      "Para negócio que precisa contar a história e apresentar tudo com calma.",
+      "Para apresentar história, serviços e galeria.",
     payment:
-      "Depois de aprovar a demonstração: entrada de R$ 997 e R$ 1.000 na entrega.",
+      "R$ 997 após aprovar a demonstração. R$ 1.000 na entrega.",
     details:
-      "Página inicial, história do negócio, serviços, galeria e contato. Com o mesmo cuidado de celular, WhatsApp, domínio, hospedagem sem mensalidade e configuração para Google e IA.",
+      "Várias páginas, WhatsApp, domínio no primeiro ano e Google e IA configurados.",
     button: "Quero o institucional",
   },
   {
@@ -50,11 +50,11 @@ export const plans = [
     label: "Ecommerce, a partir de R$ 2.997",
     price: "2.997",
     installment: "12 vezes de R$ 299 no cartão",
-    description: "Loja feita por mim, sem depender de plataforma de terceiro.",
+    description: "Loja própria, sem plataforma de terceiro.",
     payment:
-      "Valor final fechado em conversa, conforme quantidade de produtos, forma de pagamento e forma de entrega.",
+      "Valor final conforme produtos, pagamento e entrega.",
     details:
-      "A gente define tudo antes de começar. Sem surpresa no meio do caminho.",
+      "Escopo fechado antes de começar.",
     button: "Quero vender pelo site",
   },
 ];
@@ -137,30 +137,9 @@ export const deliverables = [
   ],
 ];
 export const processSteps = [
-  [
-    "Você me chama",
-    "Responde o formulário ou chama direto no WhatsApp e me conta do seu negócio.",
-  ],
-  [
-    "Eu entendo seu negócio",
-    "Olho suas fotos, seus serviços, sua cidade e o que seu cliente costuma perguntar.",
-  ],
-  [
-    "Eu monto a demonstração",
-    "Você vê o site no seu celular, com seu material real, antes de pagar.",
-  ],
-  [
-    "A gente ajusta junto",
-    "Você me diz o que gostou e o que quer mudar, falando direto comigo.",
-  ],
-  [
-    "Você só paga se gostar",
-    "Aprovou, a gente fecha a entrada e eu coloco o site no seu domínio.",
-  ],
-  [
-    "Eu configuro e entrego",
-    "Deixo o site pronto para Google, IA e compartilhamento, e sigo aqui para as alterações.",
-  ],
+  ["Você chama no WhatsApp", "Me conta o que seu negócio vende."],
+  ["Eu monto a demonstração", "Você vê o site no celular antes de pagar."],
+  ["Você aprova e eu entrego", "O site entra no seu domínio."],
 ];
 export const faqs = [
   [
@@ -185,11 +164,11 @@ export const faqs = [
   ],
   [
     "Você garante primeiro lugar no Google ou indicação da IA?",
-    "Não garanto, porque ninguém honesto garante isso. O que eu entrego é o site configurado para ser encontrado e entendido pelo Google e pelas respostas de IA, com dados organizados, texto claro, velocidade e perfil da empresa combinando com o site.",
+    "Não garanto. Eu deixo o site configurado para ser encontrado e entendido, sem promessa de posição.",
   ],
   [
     "Serve para quem só tem Instagram?",
-    "Serve, e é um dos casos mais comuns. O site vira o endereço profissional do negócio e o Instagram continua trazendo gente para ele.",
+    "Serve. O site vira o endereço profissional do negócio.",
   ],
 ];
 export const situationOptions = [

@@ -78,25 +78,20 @@ export function LeadForm({
     <section id="contato" className="section section-dark contact-section">
       <div className="wrap contact-layout">
         <div className="contact-intro">
-          <p className="eyebrow reveal">Direto comigo, do começo ao fim</p>
           <h2 className="reveal">
             Vamos montar
             <br className="desktop-break" /> o seu?
           </h2>
-          <p className="lead-serif reveal">
-            Responde uma pergunta por vez. No fim, eu recebo tudo organizado no
-            meu WhatsApp e te respondo pessoalmente.
-          </p>
           <a
             className="direct-contact"
             href={directLink}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Falar direto no WhatsApp"
             onClick={() => track("clique_whatsapp")}
           >
-            Prefiro falar direto no WhatsApp
+            <img src="/icons/whatsapp.svg" alt="" width="28" height="28" />
           </a>
-          <p className="contact-note">{site.phone} · Atendimento humano</p>
         </div>
         <div className="lead-form" aria-label="Conte sobre o seu negócio">
           <div
@@ -107,7 +102,12 @@ export function LeadForm({
             aria-valuemax={6}
             aria-valuenow={Math.min(step + 1, 6)}
           >
-            <span style={{ width: (Math.min(step + 1, 6) / 6) * 100 + "%" }} />
+            {Array.from({ length: 6 }, (_, i) => (
+              <span
+                key={i}
+                className={i < Math.min(step + 1, 6) ? "active" : ""}
+              />
+            ))}
           </div>
           <div className="form-content">
             <div className="form-top">
@@ -201,7 +201,6 @@ export function LeadForm({
               </form>
             ) : declined ? (
               <div className="question-panel end-panel">
-                <p className="eyebrow ink-eyebrow">No seu tempo</p>
                 <h3 ref={title} tabIndex={-1}>
                   Obrigado pela conversa, {answers[0]}.
                 </h3>
@@ -217,7 +216,7 @@ export function LeadForm({
                 >
                   Acompanhar tessura.studio
                 </a>
-                <button className="text-button" onClick={back}>
+                <button className="button button-price" onClick={back}>
                   Quero mudar minha resposta
                 </button>
               </div>
@@ -261,8 +260,7 @@ export function LeadForm({
               </div>
             )}
             <p className="form-privacy">
-              Suas respostas ficam só nesta página. Elas só chegam ao Leandro se
-              você enviar a mensagem no WhatsApp.{" "}
+              Suas respostas só chegam ao Leandro se você enviar no WhatsApp.
               <a href="/privacidade">Privacidade</a>
             </p>
           </div>

@@ -31,10 +31,15 @@ export function normalizePath(path: string) {
   return path.replace(/\/index\.html$/, "").replace(/\/+$/, "") || "/";
 }
 export function hasForm(path: string) {
-  return ["/", "/trabalhos", "/sobre"].includes(path);
+  return path === "/";
 }
 export function navigationHref(href: string, path: string, option = "") {
-  if (href === "#contato") return hasForm(path) ? "#contato" : "/#contato";
+  if (href === "#contato")
+    return path === "/"
+      ? "#contato"
+      : "/" +
+          (option ? "?opcao=" + encodeURIComponent(option) : "") +
+          "#contato";
   if (href.startsWith("/#")) return path === "/" ? href.slice(1) : href;
   if (option && ["/trabalhos", "/sobre", "/"].includes(href))
     return href + "?opcao=" + encodeURIComponent(option);

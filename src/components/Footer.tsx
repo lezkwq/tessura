@@ -1,7 +1,5 @@
-import { nav, site } from "../data/site";
+import { nav } from "../data/site";
 import { SocialLinks } from "./Shared";
-import { directLink } from "../lib/conversation";
-import { track } from "../lib/analytics";
 import { navigationHref } from "../data/routes";
 export function Footer({
   onCookies,
@@ -20,30 +18,19 @@ export function Footer({
             <span className="brand-mark">T</span>
             <span>Leandro, da Tessura.</span>
           </a>
-          <p>
-            Sites para negócio local ser encontrado, passar confiança e receber
-            cliente no WhatsApp.
-          </p>
         </div>
-        <nav aria-label="Links rápidos">
+        <nav className="footer-links" aria-label="Links rápidos">
           <h2>Explore</h2>
-          {[...nav, ["Formulário", "#contato"]].map(([label, href]) => (
-            <a key={href} href={navigationHref(href, path, option)}>
-              {label}
-            </a>
-          ))}
+          <div>
+            {[...nav, ["Formulário", "#contato"]].map(([label, href]) => (
+              <a key={href} href={navigationHref(href, path, option)}>
+                {label}
+              </a>
+            ))}
+          </div>
         </nav>
         <div className="footer-contact">
           <h2>Vamos conversar</h2>
-          <a
-            className="footer-phone"
-            href={directLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("clique_whatsapp")}
-          >
-            {site.phone}
-          </a>
           <SocialLinks />
         </div>
       </div>
@@ -52,7 +39,7 @@ export function Footer({
           © {new Date().getFullYear()} Leandro Rosa · Tessura · Gaspar, Santa
           Catarina.
         </p>
-        <div>
+        <div className="footer-legal">
           <a href="/privacidade">Privacidade</a>
           <a href="/cookies">Cookies</a>
           <button onClick={onCookies}>Preferências de cookies</button>

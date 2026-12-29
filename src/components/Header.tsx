@@ -84,7 +84,7 @@ export function Header({
           </nav>
           <div className="menu-bottom">
             <SocialLinks />
-            <div>
+            <div className="menu-legal">
               <a href="/privacidade">Privacidade</a>
               <a href="/cookies">Cookies</a>
             </div>

@@ -26,7 +26,6 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
     <main id="conteudo" className="legal-page">
       <div className="legal-heading section-dark">
         <div className="wrap">
-          <p className="eyebrow">Leandro, da Tessura.</p>
           <h1>{type === "privacidade" ? "Privacidade" : "Cookies"}</h1>
           <p>Última atualização: {site.updated}.</p>
         </div>

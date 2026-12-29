@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Projects, ProjectGallery } from "./components/Projects";
-import { DeliverySummary, Pricing, About, Faq } from "./components/Sections";
+import {
+  DeliverySummary,
+  HowItWorks,
+  Pricing,
+  About,
+  Faq,
+} from "./components/Sections";
 import { LeadForm } from "./components/LeadForm";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
@@ -12,7 +18,6 @@ import { track } from "./lib/analytics";
 import { projects } from "./data/projects";
 import {
   normalizePath,
-  hasForm,
   choiceFromCode,
   codeFromChoice,
 } from "./data/routes";
@@ -21,7 +26,7 @@ import { PageIntro } from "./components/PageIntro";
 export function App({ path = "/" }: { path?: string }) {
   const route = normalizePath(path),
     home = route === "/",
-    formPage = hasForm(route);
+    formPage = ["/", "/trabalhos", "/sobre"].includes(route);
   const [menu, setMenu] = useState(false),
     [gallery, setGallery] = useState<number | null>(null),
     [selection, setSelection] = useState<{ value: string; key: number } | null>(
@@ -114,24 +119,21 @@ export function App({ path = "/" }: { path?: string }) {
             <>
               <Hero />
               <Projects onOpen={openGallery} />
+              <HowItWorks />
               <DeliverySummary />
               <Pricing onChoose={choose} />
-              <About />
               <Faq />
             </>
           ) : route === "/trabalhos" ? (
             <>
-              <PageIntro
-                title="Trabalhos entregues"
-                description="Sites reais, de negócios reais, já no ar."
-              />
+              <PageIntro title="Trabalhos entregues" />
               <Projects onOpen={openGallery} page />
               <WorkDetails />
             </>
           ) : (
             <About full />
           )}
-          <LeadForm selection={selection} />
+          {home && <LeadForm selection={selection} />}
         </main>
       ) : (
         <Legal

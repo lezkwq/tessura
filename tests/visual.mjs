@@ -34,7 +34,7 @@ for (const [width, height] of [
     "trabalhos",
     "entrega",
     "precos",
-    "sobre",
+    "como-funciona",
     "duvidas",
     "contato",
   ]) {
