@@ -2,14 +2,7 @@ import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Projects, ProjectGallery } from "./components/Projects";
-import {
-  Services,
-  Deliverables,
-  Process,
-  Pricing,
-  About,
-  Faq,
-} from "./components/Sections";
+import { DeliverySummary, Pricing, About, Faq } from "./components/Sections";
 import { LeadForm } from "./components/LeadForm";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
@@ -17,8 +10,18 @@ import { WhatsAppButton } from "./components/Shared";
 import { Legal } from "./components/Legal";
 import { track } from "./lib/analytics";
 import { projects } from "./data/projects";
+import {
+  normalizePath,
+  hasForm,
+  choiceFromCode,
+  codeFromChoice,
+} from "./data/routes";
+import { WorkDetails } from "./components/WorkDetails";
+import { PageIntro } from "./components/PageIntro";
 export function App({ path = "/" }: { path?: string }) {
-  const home = path === "/" || path === "/index.html";
+  const route = normalizePath(path),
+    home = route === "/",
+    formPage = hasForm(route);
   const [menu, setMenu] = useState(false),
     [gallery, setGallery] = useState<number | null>(null),
     [selection, setSelection] = useState<{ value: string; key: number } | null>(
@@ -27,6 +30,12 @@ export function App({ path = "/" }: { path?: string }) {
     [cookiesRevision, setCookiesRevision] = useState(0),
     [cookiesVisible, setCookiesVisible] = useState(false),
     [contactVisible, setContactVisible] = useState(false);
+  useEffect(() => {
+    const choice = choiceFromCode(
+      new URLSearchParams(location.search).get("opcao"),
+    );
+    if (choice) setSelection({ value: choice, key: Date.now() });
+  }, []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches || typeof IntersectionObserver === "undefined") return;
@@ -77,45 +86,69 @@ export function App({ path = "/" }: { path?: string }) {
   };
   const choose = (value: string) => {
     setSelection({ value, key: Date.now() });
+    const url = new URL(location.href);
+    url.searchParams.set("opcao", codeFromChoice(value));
+    url.hash = "contato";
+    history.replaceState(history.state, "", url);
     track("clique_preco", { opcao: value });
-    document
-      .getElementById("contato")
-      ?.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
+    document.getElementById("contato")?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   };
   return (
     <>
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <Header open={menu} setOpen={setMenu} home={home} />
-      {home ? (
+      <Header
+        open={menu}
+        setOpen={setMenu}
+        path={route}
+        option={selection ? codeFromChoice(selection.value) : ""}
+      />
+      {formPage ? (
         <main id="conteudo">
-          <Hero />
-          <Projects onOpen={openGallery} />
-          <Services />
-          <Deliverables />
-          <Process />
-          <Pricing onChoose={choose} />
-          <About />
-          <Faq />
+          {home ? (
+            <>
+              <Hero />
+              <Projects onOpen={openGallery} />
+              <DeliverySummary />
+              <Pricing onChoose={choose} />
+              <About />
+              <Faq />
+            </>
+          ) : route === "/trabalhos" ? (
+            <>
+              <PageIntro
+                title="Trabalhos entregues"
+                description="Sites reais, de negócios reais, já no ar."
+              />
+              <Projects onOpen={openGallery} page />
+              <WorkDetails />
+            </>
+          ) : (
+            <About full />
+          )}
           <LeadForm selection={selection} />
         </main>
       ) : (
         <Legal
           type={
-            path.startsWith("/privacidade")
+            route === "/privacidade"
               ? "privacidade"
-              : path.startsWith("/cookies")
+              : route === "/cookies"
                 ? "cookies"
                 : "404"
           }
         />
       )}
-      <Footer onCookies={() => setCookiesRevision((v) => v + 1)} />
+      <Footer
+        onCookies={() => setCookiesRevision((v) => v + 1)}
+        path={route}
+        option={selection ? codeFromChoice(selection.value) : ""}
+      />
       <CookieBanner
         revision={cookiesRevision}
         hidden={

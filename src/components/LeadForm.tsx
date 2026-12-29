@@ -263,7 +263,7 @@ export function LeadForm({
             <p className="form-privacy">
               Suas respostas ficam só nesta página. Elas só chegam ao Leandro se
               você enviar a mensagem no WhatsApp.{" "}
-              <a href="/privacidade/">Privacidade</a>
+              <a href="/privacidade">Privacidade</a>
             </p>
           </div>
         </div>

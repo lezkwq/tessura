@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
-const dir = "../revisao";
+const dir = "../revisao-v2";
 await fs.mkdir(dir, { recursive: true });
 const b = await chromium.launch({ channel: "msedge", headless: true });
 for (const [width, height] of [
@@ -32,9 +32,7 @@ for (const [width, height] of [
   console.log(width, overflow);
   for (const id of [
     "trabalhos",
-    "servicos",
     "entrega",
-    "como-funciona",
     "precos",
     "sobre",
     "duvidas",

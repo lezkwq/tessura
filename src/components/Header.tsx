@@ -1,16 +1,19 @@
 import { nav } from "../data/site";
 import { SocialLinks, useModal } from "./Shared";
+import { navigationHref } from "../data/routes";
 export function Header({
   open,
   setOpen,
-  home,
+  path,
+  option = "",
 }: {
   open: boolean;
   setOpen: (v: boolean) => void;
-  home: boolean;
+  path: string;
+  option?: string;
 }) {
   const ref = useModal(open, () => setOpen(false));
-  const dest = (id: string) => (home ? "" : "/") + "#" + id;
+  const dest = (href: string) => navigationHref(href, path, option);
   return (
     <>
       <header className="header">
@@ -27,11 +30,15 @@ export function Header({
           </a>
           <nav className="desktop-nav" aria-label="Menu principal">
             {nav.map(([label, id]) => (
-              <a href={dest(id)} key={id}>
+              <a
+                href={dest(id)}
+                key={id}
+                aria-current={path === id ? "page" : undefined}
+              >
                 {label}
               </a>
             ))}
-            <a className="nav-contact" href={dest("contato")}>
+            <a className="nav-contact" href={dest("#contato")}>
               Contato
             </a>
           </nav>
@@ -64,8 +71,13 @@ export function Header({
             </button>
           </div>
           <nav aria-label="Menu de celular">
-            {[...nav, ["Contato", "contato"]].map(([label, id]) => (
-              <a key={id} href={dest(id)} onClick={() => setOpen(false)}>
+            {[...nav, ["Contato", "#contato"]].map(([label, id]) => (
+              <a
+                key={id}
+                href={dest(id)}
+                aria-current={path === id ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {label}
               </a>
             ))}
@@ -73,8 +85,8 @@ export function Header({
           <div className="menu-bottom">
             <SocialLinks />
             <div>
-              <a href="/privacidade/">Privacidade</a>
-              <a href="/cookies/">Cookies</a>
+              <a href="/privacidade">Privacidade</a>
+              <a href="/cookies">Cookies</a>
             </div>
           </div>
         </div>

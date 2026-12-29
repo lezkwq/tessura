@@ -1,34 +1,33 @@
-# Revisão da Tessura — 29/12/2026
+# Tessura — continuação de arquitetura e foto
 
-Prévia local concluída em React, Vite e TypeScript. Página principal na ordem pedida, quatro galerias, formulário de uma pergunta por vez, preços integrados, Privacidade, Cookies e 404. CSS próprio, fontes e imagens locais, conteúdo pré-renderizado em HTML.
+Base preservada: main, commit f994e98177c57f12ddb9ebebfc531f1260d37992.
 
-**Abrir:** http://127.0.0.1:4173. O servidor entrega o build de produção independente do Vite. Para reiniciar: na pasta tessura, execute `node scripts/serve.mjs`.
+**Prévia local:** http://127.0.0.1:4173 · [Trabalhos](http://127.0.0.1:4173/trabalhos) · [Sobre](http://127.0.0.1:4173/sobre).
 
-## Trabalhos conferidos
+## O que mudou
 
-| Site acessado | Confirmado no próprio site | Capturas salvas |
-|---|---|---|
-| [Sítio Paraíso](https://www.sitioparaisomarituba.com.br) | Eventos; Marituba, PA; piscinas, campo e área coberta; consulta pelo WhatsApp | Computador 1440×900, celular 390×844, apresentação do sítio e eventos; card 1440×850 |
-| [Addsky](https://www.addsky.com.br) | Escola de pilotagem; Blumenau, SC; cursos, equipe e frota; WhatsApp | Computador, celular, apresentação da escola e cursos; card |
-| [Nos Trinks Lava Car](https://www.nostrinkslavacar.com.br) | Centro automotivo Nostrink’s; Porto Belo, SC; lavação, estética e reparos; WhatsApp | Computador, celular, apresentação e serviços; card |
-| [Salão José Leal](https://www.salaojoseleal.com.br) | Cabelo e maquiagem; Belém, PA; mechas, correção de cor e hora marcada; WhatsApp | Computador, celular, sobre e serviços; card |
+A principal reúne serviços, entrega e processo em uma única seção resumida. Mantém os quatro cards, investimento, Sobre curto, dúvidas e formulário. A altura medida caiu de 13.285 para 10.070 px em 390 px e de 9.458 para 7.383 px em 1440 px. Não há os três blocos antigos nem espaço residual.
 
-Os 20 JPGs existem e foram conferidos no servidor. Logos originais transparentes de Sítio Paraíso, Addsky e José Leal foram preservados. O Nostrink’s usa o nome em tipografia, como no site: não foi inventado logo. Fundos claros presentes nas identidades de Sítio Paraíso e Addsky preservam o contraste das marcas originais. Não foram atribuídos aos projetos resultados, depoimentos ou configurações de Google/IA não comprovadas; as etiquetas ficam em Site e WhatsApp.
+/trabalhos aprofunda os quatro projetos com as capturas e os fatos já aprovados, âncoras próprias e link externo só ao fim de cada detalhe. /sobre apresenta o Leandro e seu jeito de trabalhar. As duas páginas terminam no mesmo componente de formulário da principal. Menu e rodapé refletem as novas rotas; Contato aponta ao formulário da página atual. A opção de preço é preservada por parâmetro ao navegar.
 
-## Verificação executada
+Cores, fontes, símbolo, preços, condições, perguntas, mensagem do WhatsApp e lógica do formulário foram preservados. Nenhuma captura dos sites dos clientes precisou ser refeita. Privacidade, Cookies, busca, compartilhamento e 404 continuam funcionando. Sitemap e metadados incluem as cinco páginas canônicas.
 
-- Build e TypeScript: aprovados. Não há ferramenta de lint configurada.
-- 14 grupos funcionais em Edge/Playwright: aprovados, sem erros JavaScript. Âncoras e destinos, imagens, hover/toque, galerias, foco, Esc, menu, FAQ, quatro seleções de preço, respostas preservadas e três caminhos do formulário.
-- Mensagem do WhatsApp conferida via URLSearchParams, com acentos e quebras exatas. Os links de teste foram interceptados; nenhuma conversa foi enviada.
-- Consentimento, recusa e reabertura aprovados. Build separado com identificadores fictícios provou scripts só após aceite, conclusão só no clique final e revogação. Nenhum dado enviado a Google ou Meta. Build entregue sem identificadores.
-- 360×800, 390×844, 430×932, 768×1024 e 1440×900: sem rolagem horizontal; botões da abertura dentro da primeira tela. Rede em movimento, progressão da camada, movimento reduzido e gesto Voltar testados em execução.
-- Rotas diretas e status 404 real aprovados localmente. Títulos, descrição, canonical, Open Graph, favicon, JSON-LD, robots e sitemap conferidos. Prévia bloqueada para indexação. HTML principal legível com JavaScript desativado.
-- Revisão visual das capturas: abertura azul, tipografia grande, pílulas, grade em duas colunas, serviços escuros, foto circular reservada e alternância de seções. Não houve teste em Safari/iPhone físico, leitor de tela ou medição de Core Web Vitals em rede móvel.
+## Foto
 
-## Pendências
+A foto enviada foi convertida de forma determinística para cinza em public/images/leandro.jpg: JPG 640×640, 25.136 bytes. A conferência dos canais do arquivo decodificado encontrou diferença máxima zero entre R, G e B. Não houve alteração artificial de rosto, corpo, roupa ou fundo. O recorte é feito pelo CSS e o filtro grayscale(1) foi mantido. A mesma imagem aparece na abertura, no Sobre curto e na página Sobre. Nenhum LR aparece no site atual.
 
-Foto real em `public/images/leandro.jpg`; identificadores de Google Analytics e Meta Pixel; domínio, DNS e redirecionamento na hospedagem. Na publicação autorizada, ativar indexação e informar a data real de publicação no sitemap. Depoimento só se Leandro fornecer um real e autorizado.
+## Verificação real
 
-Commit e push na `main` autorizados posteriormente pelo Leandro e executados. Código enviado em [493e22c](https://github.com/lezkwq/tessura/commit/493e22c), no repositório [lezkwq/tessura](https://github.com/lezkwq/tessura). Nenhum comando de deploy ou publicação foi executado.
+Build de produção e TypeScript aprovados. Suíte original: 14 grupos aprovados. Correção de arquitetura: 24 grupos aprovados, sem erro JavaScript. Também foram executados os testes existentes de imagens, movimento/toque, revisão visual e consentimento com scripts externos interceptados.
 
-Capturas principais e resultados em `review/`. Detalhes de execução em [README.md](README.md).
+Conferidas as três páginas em 390×844, 430×932, 768×1024 e 1440×900; principal também em 360×800. Sem rolagem horizontal. Formulário completo e seus três caminhos testados em celular e computador em cada página; mensagem decodificada exata, sem enviar conversa. Preços, navegação, escolha preservada, menu, galeria, foco, Esc, gesto Voltar, movimento reduzido, rotas diretas, HTML sem JavaScript, canonical, descrição, Open Graph e sitemap conferidos. Foto e páginas completas revisadas visualmente.
+
+Limites: teste em Edge/Chromium com emulação de toque; não houve teste em iPhone físico/Safari nem auditoria de desempenho em rede móvel real.
+
+## Entrega e pendências
+
+Commit e push na main foram autorizados para esta continuação e serão confirmados pelo hash na entrega da conversa. Nenhum deploy ou configuração de domínio foi executado. Nenhum identificador real ou fictício foi incluído no build entregue; os fictícios foram usados apenas no teste isolado, com rede interceptada.
+
+Pendências restantes: identidade visual e logo definitivos, identificadores de medição e configuração do domínio.
+
+Capturas atuais: [review/v2](review/v2). Execução: [README.md](README.md). As evidências anteriores permanecem no histórico.

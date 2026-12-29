@@ -34,7 +34,7 @@ for (const name of ["sitio-paraiso", "addsky", "salao-jose-leal"]) {
   assert(stats.channels[3].min === 0);
 }
 await fs.writeFile(
-  "../revisao/arquivos-imagens.json",
+  "../revisao-v2/arquivos-imagens.json",
   JSON.stringify(rows, null, 2),
 );
 console.log(

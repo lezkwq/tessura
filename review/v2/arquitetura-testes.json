@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-29T05:05:57.937Z",
+  "results": [
+    {
+      "name": "Foto: JPG real 640×640 com canais neutros, sem placeholder",
+      "result": "PASS"
+    },
+    {
+      "name": "/ em 390px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/trabalhos em 390px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/sobre em 390px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/ em 430px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/trabalhos em 430px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/sobre em 430px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/ em 768px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/trabalhos em 768px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/sobre em 768px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/ em 1440px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/trabalhos em 1440px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "/sobre em 1440px: estrutura, imagem, formulário único e captura completa",
+      "result": "PASS"
+    },
+    {
+      "name": "Página principal mais curta que a versão anterior, sem os três blocos antigos",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em / / 390px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em / / 1440px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em /trabalhos / 390px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em /trabalhos / 1440px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em /sobre / 390px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Formulário completo em /sobre / 1440px: três caminhos e WhatsApp exato",
+      "result": "PASS"
+    },
+    {
+      "name": "Escolha de preço preservada ao navegar da principal para Sobre e Trabalhos",
+      "result": "PASS"
+    },
+    {
+      "name": "Menu móvel: cinco destinos corretos e contato na página atual",
+      "result": "PASS"
+    },
+    {
+      "name": "Cinco rotas diretas: recarga, HTML sem JS, canonical, OG e sitemap",
+      "result": "PASS"
+    },
+    {
+      "name": "Nenhum erro JavaScript nas novas rotas",
+      "result": "PASS"
+    }
+  ],
+  "dimensions": [
+    {
+      "route": "/",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 10070,
+      "duplicateIds": []
+    },
+    {
+      "route": "/trabalhos",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 6858,
+      "duplicateIds": []
+    },
+    {
+      "route": "/sobre",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 3072,
+      "duplicateIds": []
+    },
+    {
+      "route": "/",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 9834,
+      "duplicateIds": []
+    },
+    {
+      "route": "/trabalhos",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 6859,
+      "duplicateIds": []
+    },
+    {
+      "route": "/sobre",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 2955,
+      "duplicateIds": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 7719,
+      "duplicateIds": []
+    },
+    {
+      "route": "/trabalhos",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 6988,
+      "duplicateIds": []
+    },
+    {
+      "route": "/sobre",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 2867,
+      "duplicateIds": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 7383,
+      "duplicateIds": []
+    },
+    {
+      "route": "/trabalhos",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 5293,
+      "duplicateIds": []
+    },
+    {
+      "route": "/sobre",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2515,
+      "duplicateIds": []
+    }
+  ],
+  "errors": []
+}

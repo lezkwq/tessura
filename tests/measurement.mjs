@@ -97,7 +97,7 @@ try {
   const meta = await page.evaluate(() => window.fbq.queue);
   assert(meta.some((x) => x[0] === "consent" && x[1] === "revoke"));
   await fs.writeFile(
-    "../revisao/medicao-simulada.json",
+    "../revisao-v2/medicao-simulada.json",
     JSON.stringify(
       {
         result: "PASS",

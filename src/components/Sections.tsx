@@ -1,106 +1,43 @@
 import { useState } from "react";
-import {
-  deliverables,
-  faqs,
-  helpOption,
-  plans,
-  processSteps,
-  services,
-} from "../data/site";
+import { faqs, helpOption, plans, processSteps } from "../data/site";
+import { deliverySummary, aboutCopy } from "../data/summary";
 import { LineIcon } from "./Shared";
 import { Portrait } from "./Hero";
-export function Services() {
+
+export function DeliverySummary() {
   return (
-    <section id="servicos" className="section section-dark services">
+    <section id="entrega" className="section section-dark delivery-summary">
       <div className="wrap">
         <div className="center-intro">
-          <h2 className="reveal">O que eu faço por você</h2>
+          <h2 className="reveal">O que você recebe</h2>
           <p className="lead-serif reveal">
-            Você fala direto comigo, do primeiro rascunho à entrega.
-            <br className="desktop-break" /> Sem robô, sem call center e sem
-            você precisar aprender painel.
+            O essencial para seu cliente entender seu negócio, confiar e chamar
+            você.
           </p>
         </div>
         <div className="service-grid">
-          {services.map((s) => (
-            <article className="reveal" key={s.title}>
-              <LineIcon type={s.icon} />
-              <h3>{s.title}</h3>
+          {deliverySummary.map((item) => (
+            <article className="reveal" key={item.title}>
+              <LineIcon type={item.icon} />
+              <h3>{item.title}</h3>
               <ul>
-                {s.items.map((t) => (
-                  <li key={t}>{t}</li>
+                {item.items.map((text) => (
+                  <li key={text}>{text}</li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-export function Deliverables() {
-  return (
-    <section id="entrega" className="section deliverables">
-      <div className="wrap">
-        <div className="section-intro">
-          <p className="eyebrow ink-eyebrow reveal">
-            Do primeiro toque à conversa
-          </p>
-          <h2 className="reveal">O que você recebe</h2>
-          <p className="lead-serif reveal">
-            Não é só uma página bonita. É a estrutura para seu cliente
-            <br className="desktop-break" /> entender seu negócio, confiar e
-            chamar você.
-          </p>
-        </div>
-        <div className="deliverable-grid">
-          {deliverables.map(([title, body], i) => (
-            <article
-              className={
-                "deliverable reveal " + (i === 4 ? "deliverable-wide" : "")
-              }
-              key={title}
-            >
-              <span className="item-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <aside className="more-block reveal">
-          <h3>Quando seu negócio precisa de mais</h3>
-          <p className="lead-serif">
-            Loja para vender pelo site, calendário para mostrar data livre e
-            ocupada, ou solicitação de agendamento que já chega pronta no seu
-            WhatsApp. A gente vê junto o que faz sentido para o seu caso.
-          </p>
-        </aside>
-      </div>
-    </section>
-  );
-}
-export function Process() {
-  return (
-    <section id="como-funciona" className="section section-dark process">
-      <div className="wrap">
-        <div className="section-intro">
-          <p className="eyebrow reveal">Uma conversa de cada vez</p>
-          <h2 className="reveal">Como funciona</h2>
-        </div>
-        <div className="process-grid">
-          {processSteps.map(([title, body], i) => (
-            <article className="process-step reveal" key={title}>
-              <span className="step-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
+        <div className="summary-process">
+          <h3 className="reveal">Como funciona, em poucas etapas</h3>
+          <ol>
+            {processSteps.map(([title], i) => (
+              <li className="reveal" key={title}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                {title}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -162,27 +99,54 @@ export function Pricing({ onChoose }: { onChoose: (v: string) => void }) {
     </section>
   );
 }
-export function About() {
+export function About({ full = false }: { full?: boolean }) {
   return (
-    <section id="sobre" className="about">
+    <section
+      id="sobre"
+      className={"about " + (full ? "about-page" : "")}
+      aria-labelledby="about-title"
+    >
       <div className="about-band section-dark" />
       <div className="wrap about-content">
-        <Portrait circle />
-        <h2 className="reveal">Prazer, eu sou o Leandro</h2>
+        <Portrait circle priority={full} />
+        {full ? (
+          <h1 id="about-title" className="reveal">
+            {aboutCopy.title}
+          </h1>
+        ) : (
+          <h2 id="about-title" className="reveal">
+            {aboutCopy.title}
+          </h2>
+        )}
         <span className="blue-rule" />
         <div className="about-text">
-          <p className="lead-serif reveal">
-            Trabalho com sites há 4 anos e atendo donos de negócio que precisam
-            ser encontrados, passar confiança e receber cliente no WhatsApp.
-          </p>
-          <p className="reveal">
-            Sou eu quem conversa com você, monta a demonstração, ajusta o que
-            precisar e entrega o site no seu domínio. Sem robô e sem você falar
-            com atendente que não conhece seu projeto.
-          </p>
-          <p className="about-location reveal">
-            Base em Gaspar, Santa Catarina, atendendo online.
-          </p>
+          <p className="lead-serif reveal">{aboutCopy.opening}</p>
+          <p className="reveal">{aboutCopy.body}</p>
+          {full && (
+            <div className="about-approach">
+              <h2 className="reveal">Meu jeito de trabalhar</h2>
+              {aboutCopy.approach.map((text) => (
+                <p className="reveal" key={text}>
+                  {text}
+                </p>
+              ))}
+            </div>
+          )}
+          <p className="about-location reveal">{aboutCopy.location}</p>
+          {full ? (
+            <div className="about-actions">
+              <a className="button button-navy" href="/trabalhos">
+                Ver trabalhos
+              </a>
+              <a className="button button-price" href="#contato">
+                Quero meu site
+              </a>
+            </div>
+          ) : (
+            <p className="about-more">
+              <a href="/sobre">Conheça melhor o Leandro</a>
+            </p>
+          )}
         </div>
       </div>
     </section>

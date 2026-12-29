@@ -2,7 +2,16 @@ import { nav, site } from "../data/site";
 import { SocialLinks } from "./Shared";
 import { directLink } from "../lib/conversation";
 import { track } from "../lib/analytics";
-export function Footer({ onCookies }: { onCookies: () => void }) {
+import { navigationHref } from "../data/routes";
+export function Footer({
+  onCookies,
+  path = "/",
+  option = "",
+}: {
+  onCookies: () => void;
+  path?: string;
+  option?: string;
+}) {
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
@@ -18,8 +27,8 @@ export function Footer({ onCookies }: { onCookies: () => void }) {
         </div>
         <nav aria-label="Links rápidos">
           <h2>Explore</h2>
-          {[...nav, ["Formulário", "contato"]].map(([label, id]) => (
-            <a key={id} href={"/#" + id}>
+          {[...nav, ["Formulário", "#contato"]].map(([label, href]) => (
+            <a key={href} href={navigationHref(href, path, option)}>
               {label}
             </a>
           ))}
@@ -44,8 +53,8 @@ export function Footer({ onCookies }: { onCookies: () => void }) {
           Catarina.
         </p>
         <div>
-          <a href="/privacidade/">Privacidade</a>
-          <a href="/cookies/">Cookies</a>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/cookies">Cookies</a>
           <button onClick={onCookies}>Preferências de cookies</button>
         </div>
       </div>

@@ -40,7 +40,7 @@ export function CookieBanner({
         <strong>Seu site, sua escolha.</strong>
         <p>
           Cookies de medição só com sua permissão. Você pode recusar e continuar
-          usando o site. <a href="/cookies/">Entenda os cookies</a>.
+          usando o site. <a href="/cookies">Entenda os cookies</a>.
         </p>
       </div>
       <div className="cookie-actions">

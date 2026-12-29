@@ -105,7 +105,13 @@ export function ProjectCard({
     </article>
   );
 }
-export function Projects({ onOpen }: { onOpen: (i: number) => void }) {
+export function Projects({
+  onOpen,
+  page = false,
+}: {
+  onOpen: (i: number) => void;
+  page?: boolean;
+}) {
   const [revealed, setRevealed] = useState<number | null>(null);
   useEffect(() => {
     const out = (e: PointerEvent) => {
@@ -115,15 +121,21 @@ export function Projects({ onOpen }: { onOpen: (i: number) => void }) {
     return () => document.removeEventListener("pointerdown", out);
   }, []);
   return (
-    <section id="trabalhos" className="section projects-section">
+    <section
+      id="trabalhos"
+      className={"section projects-section " + (page ? "projects-page" : "")}
+    >
       <div className="wrap">
-        <div className="section-intro">
-          <p className="eyebrow ink-eyebrow reveal">
-            Sites reais. Negócios reais.
-          </p>
-          <h2 className="reveal">Trabalhos entregues.</h2>
-          <p className="lead-serif reveal">Conheça o que já está no ar.</p>
-        </div>
+        {page && <h2 className="sr-only">Sites entregues</h2>}
+        {!page && (
+          <div className="section-intro">
+            <p className="eyebrow ink-eyebrow reveal">
+              Sites reais. Negócios reais.
+            </p>
+            <h2 className="reveal">Trabalhos entregues.</h2>
+            <p className="lead-serif reveal">Conheça o que já está no ar.</p>
+          </div>
+        )}
         <div className="project-grid">
           {projects.map((p, i) => (
             <ProjectCard
@@ -135,6 +147,11 @@ export function Projects({ onOpen }: { onOpen: (i: number) => void }) {
             />
           ))}
         </div>
+        {!page && (
+          <p className="all-projects-link">
+            <a href="/trabalhos">Ver todos os trabalhos</a>
+          </p>
+        )}
       </div>
     </section>
   );

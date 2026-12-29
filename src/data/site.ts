@@ -14,10 +14,10 @@ export const site = {
     "Oi Leandro, vim pelo site tessura.com.br e quero falar sobre um site para meu negócio.",
 };
 export const nav = [
-  ["Trabalhos", "trabalhos"],
-  ["O que entrego", "entrega"],
-  ["Preços", "precos"],
-  ["Dúvidas", "duvidas"],
+  ["Trabalhos", "/trabalhos"],
+  ["Sobre", "/sobre"],
+  ["Preços", "/#precos"],
+  ["Dúvidas", "/#duvidas"],
 ] as const;
 export const plans = [
   {

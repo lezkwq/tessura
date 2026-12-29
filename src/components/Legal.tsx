@@ -64,7 +64,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             <p>
               Você pode recusar cookies e continuar usando o site. Na prévia,
               nenhum identificador de medição está configurado. Saiba mais na{" "}
-              <a href="/cookies/">página de cookies</a>.
+              <a href="/cookies">página de cookies</a>.
             </p>
             <h2>Correção ou exclusão</h2>
             <p>
@@ -135,7 +135,7 @@ export function Legal({ type }: { type: "privacidade" | "cookies" | "404" }) {
             <p>
               Ao abrir WhatsApp, Instagram ou LinkedIn, você entra em outra
               plataforma, que tem suas próprias regras de cookies. Leia também a{" "}
-              <a href="/privacidade/">página de privacidade</a>.
+              <a href="/privacidade">página de privacidade</a>.
             </p>
           </>
         )}

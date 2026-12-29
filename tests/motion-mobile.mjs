@@ -45,7 +45,7 @@ await p.locator(".lead-form").scrollIntoViewIfNeeded();
 await p.waitForTimeout(650);
 await p
   .locator(".lead-form")
-  .screenshot({ path: "../revisao/formulario-pergunta-1-390.png" });
+  .screenshot({ path: "../revisao-v2/formulario-pergunta-1-390.png" });
 for (const [i, value] of ["Ana", "Espaço Jardim", "Belém, Pará"].entries()) {
   await p.locator("#lead-input").fill(value);
   await p.locator("#lead-input").press("Enter");
@@ -53,7 +53,7 @@ for (const [i, value] of ["Ana", "Espaço Jardim", "Belém, Pará"].entries()) {
     await p.waitForTimeout(400);
     await p
       .locator(".lead-form")
-      .screenshot({ path: "../revisao/formulario-pergunta-2-390.png" });
+      .screenshot({ path: "../revisao-v2/formulario-pergunta-2-390.png" });
   }
 }
 for (const value of ["Só tenho Instagram", "Sim, quero ver a demonstração"]) {
@@ -63,7 +63,7 @@ for (const value of ["Só tenho Instagram", "Sim, quero ver a demonstração"]) 
 await p.waitForTimeout(450);
 await p
   .locator(".lead-form")
-  .screenshot({ path: "../revisao/formulario-resumo-390.png" });
+  .screenshot({ path: "../revisao-v2/formulario-resumo-390.png" });
 const sizes = [];
 for (const [width, height] of [
   [360, 800],
@@ -85,7 +85,7 @@ for (const [width, height] of [
   sizes.push(metrics);
 }
 await fs.writeFile(
-  "../revisao/movimento-e-mobile.json",
+  "../revisao-v2/movimento-e-mobile.json",
   JSON.stringify(
     {
       result: "PASS",

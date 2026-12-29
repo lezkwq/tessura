@@ -78,16 +78,22 @@ export function Network() {
   }, []);
   return <canvas ref={ref} className="network" aria-hidden="true" />;
 }
-export function Portrait({ circle = false }: { circle?: boolean }) {
+export function Portrait({
+  circle = false,
+  priority = false,
+}: {
+  circle?: boolean;
+  priority?: boolean;
+}) {
   return (
     <div className={"portrait " + (circle ? "portrait-circle" : "")}>
       <img
         src="/images/leandro.jpg"
-        width="512"
+        width="640"
         height="640"
-        alt="Espaço reservado para a foto do Leandro"
-        loading={circle ? "lazy" : "eager"}
-        fetchPriority={circle ? "auto" : "high"}
+        alt="Leandro Rosa, da Tessura"
+        loading={circle && !priority ? "lazy" : "eager"}
+        fetchPriority={circle && !priority ? "auto" : "high"}
       />
     </div>
   );
@@ -111,7 +117,7 @@ export function Hero() {
             <a className="button button-light" href="#contato">
               Quero meu site
             </a>
-            <a className="button button-outline" href="#trabalhos">
+            <a className="button button-outline" href="/trabalhos">
               Ver trabalhos
             </a>
           </div>

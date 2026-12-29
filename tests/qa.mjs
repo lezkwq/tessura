@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 const origin = "http://127.0.0.1:4173",
-  dir = "../revisao";
+  dir = "../revisao-v2";
 await fs.mkdir(dir, { recursive: true });
 const b = await chromium.launch({ channel: "msedge", headless: true });
 const results = [],
@@ -279,13 +279,11 @@ await check(
       u.searchParams.get("text"),
     );
     await shot({ path: dir + "/formulario-resumo-1440.png" });
-    await page
-      .context()
-      .route("https://wa.me/**", (r) =>
-        r.fulfill({
-          body: "Destino interceptado pelo teste. Nenhuma mensagem enviada.",
-        }),
-      );
+    await page.context().route("https://wa.me/**", (r) =>
+      r.fulfill({
+        body: "Destino interceptado pelo teste. Nenhuma mensagem enviada.",
+      }),
+    );
     const popupPromise = page.waitForEvent("popup");
     await page
       .getByRole("link", {
@@ -409,7 +407,9 @@ await check(
       assert.equal(
         await page.locator("link[rel=canonical]").getAttribute("href"),
         "https://www.tessura.com.br" +
-          (route === "/pagina-inexistente" ? "/404/" : route),
+          (route === "/pagina-inexistente"
+            ? "/404"
+            : route.replace(/\/$/, "") || "/"),
       );
       assert.equal(
         await page.locator("meta[name=robots]").getAttribute("content"),
