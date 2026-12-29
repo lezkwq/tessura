@@ -91,7 +91,7 @@ export function Portrait({
         src="/images/leandro.jpg"
         width="640"
         height="640"
-        alt="Leandro Rosa, da Tessura"
+        alt={circle ? "Leandro Rosa, da Tessura" : "Responsável pela Tessura"}
         loading={circle && !priority ? "lazy" : "eager"}
         fetchPriority={circle && !priority ? "auto" : "high"}
       />
@@ -105,7 +105,7 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title">
-            Eu monto o site do seu negócio. <span>Você só paga se gostar.</span>
+            A Tessura monta o site do seu negócio. <span>Você só paga se gostar.</span>
           </h1>
           <p className="lead-serif hero-support">
             Site feito para o celular, com seu cliente chamando direto no

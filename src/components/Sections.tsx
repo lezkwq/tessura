@@ -92,7 +92,7 @@ export function Pricing({ onChoose }: { onChoose: (v: string) => void }) {
           <div>
             <h3>Não sabe qual escolher?</h3>
             <p>
-              Me conta como seu negócio vende hoje. Eu indico a opção que faz
+              Conta como seu negócio vende hoje. A Tessura indica a opção que faz
               sentido, mesmo que seja a mais barata.
             </p>
           </div>

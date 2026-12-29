@@ -3,9 +3,9 @@ import { helpOption, plans, site } from "./site";
 export const pageMetadata = {
   "/": { title: site.title, description: site.description },
   "/trabalhos": {
-    title: "Trabalhos entregues | Leandro, da Tessura",
+    title: "Trabalhos entregues | Tessura",
     description:
-      "Conheça quatro sites reais de negócios locais, com capturas, detalhes de cada projeto e atendimento direto com Leandro, da Tessura.",
+      "Conheça quatro sites reais de negócios locais, com capturas, detalhes de cada projeto e atendimento direto com a Tessura.",
   },
   "/sobre": {
     title: "Sobre o Leandro | Tessura",
@@ -13,18 +13,18 @@ export const pageMetadata = {
       "Conheça Leandro Rosa, da Tessura. Sites com fotos e dados reais, demonstração antes de pagar e atendimento humano a partir de Gaspar, SC.",
   },
   "/privacidade": {
-    title: "Privacidade | Leandro, da Tessura",
+    title: "Privacidade | Tessura",
     description:
       "Como o formulário e os dados de navegação são tratados no site da Tessura.",
   },
   "/cookies": {
-    title: "Cookies | Leandro, da Tessura",
+    title: "Cookies | Tessura",
     description:
       "Entenda os cookies e escolha se deseja permitir a medição de visitas e cliques.",
   },
   "/404": {
     title: "Página não encontrada | Tessura",
-    description: "Volte à página principal ou fale com Leandro, da Tessura.",
+    description: "Volte à página principal ou fale com a Tessura.",
   },
 } as const;
 export function normalizePath(path: string) {

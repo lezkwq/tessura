@@ -21,11 +21,11 @@ export function Header({
           <a
             href="/"
             className="brand"
-            aria-label="Leandro Rosa, Tessura. Página principal"
+            aria-label="Tessura. Página principal"
           >
             <span className="brand-mark">T</span>
             <span className="brand-name">
-              LEANDRO ROSA<small>TESSURA</small>
+              TESSURA
             </span>
           </a>
           <nav className="desktop-nav" aria-label="Menu principal">

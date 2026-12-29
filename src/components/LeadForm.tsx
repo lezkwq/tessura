@@ -225,7 +225,7 @@ export function LeadForm({
                 <h3 ref={title} tabIndex={-1}>
                   Tudo pronto, {answers[0]}.
                 </h3>
-                <p>Confira o que vai chegar para mim:</p>
+                <p>Confira o que vai chegar para a Tessura:</p>
                 <dl>
                   {[
                     "Nome",
@@ -251,7 +251,7 @@ export function LeadForm({
                     track("clique_whatsapp");
                   }}
                 >
-                  Enviar para o WhatsApp do Leandro
+                  Enviar para o WhatsApp da Tessura
                 </a>
                 <p className="form-small">
                   O WhatsApp abre com a mensagem pronta. Você confere e envia
@@ -260,7 +260,7 @@ export function LeadForm({
               </div>
             )}
             <p className="form-privacy">
-              Suas respostas só chegam ao Leandro se você enviar no WhatsApp.
+              Suas respostas só chegam à Tessura se você enviar no WhatsApp.
               <a href="/privacidade">Privacidade</a>
             </p>
           </div>

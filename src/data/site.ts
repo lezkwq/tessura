@@ -1,17 +1,16 @@
 export const site = {
-  name: "Leandro, da Tessura",
+  name: "Tessura",
   canonical: "https://www.tessura.com.br",
   phone: "(47) 9155-7148",
   destination: "5547991557148",
   instagram: "https://instagram.com/tessura.studio",
-  linkedin: "https://www.linkedin.com/in/leandrorosa-adm",
   updated: "29 de dezembro de 2026",
   date: "2026-12-29",
-  title: "Leandro, da Tessura | Sites para negócios locais",
+  title: "Tessura | Sites para negócios locais",
   description:
-    "Sites para negócios locais, com demonstração antes de pagar e WhatsApp humano. Atendimento online com Leandro, da Tessura, em Gaspar, Santa Catarina.",
+    "Sites para negócios locais, com demonstração antes de pagar e WhatsApp humano. Atendimento online da Tessura, em Gaspar, Santa Catarina.",
   directMessage:
-    "Oi Leandro, vim pelo site tessura.com.br e quero falar sobre um site para meu negócio.",
+    "Oi, vim pelo site tessura.com.br e quero falar sobre um site para meu negócio.",
 };
 export const nav = [
   ["Trabalhos", "/trabalhos"],
@@ -68,7 +67,7 @@ export const services = [
       "Site institucional",
       "Ecommerce",
       "Hospedagem sem mensalidade",
-      "Alterações comigo",
+      "Alterações com a Tessura",
     ],
   },
   {
@@ -97,7 +96,7 @@ export const services = [
 export const deliverables = [
   [
     "Um site com a cara do seu negócio",
-    "Uso suas fotos e seus dados reais. Nada de texto inventado nem modelo igual ao de todo mundo.",
+    "A Tessura usa suas fotos e seus dados reais. Nada de texto inventado nem modelo igual ao de todo mundo.",
   ],
   [
     "Feito primeiro para o celular",
@@ -105,7 +104,7 @@ export const deliverables = [
   ],
   [
     "Você vê antes de pagar",
-    "Eu monto a demonstração do seu site e você só paga se gostar.",
+    "A Tessura monta a demonstração do seu site e você só paga se gostar.",
   ],
   [
     "Domínio próprio, no seu nome",
@@ -113,7 +112,7 @@ export const deliverables = [
   ],
   [
     "Pronto para o Google e para as respostas de IA",
-    "Hoje muita gente pergunta para a IA antes de chamar qualquer empresa. Eu organizo nome, cidade, serviços, telefone e as perguntas que seu cliente faz, em texto claro e também no código, para a máquina entender quem você é, onde fica e o que você faz. Sem promessa de primeiro lugar, porque isso ninguém honesto garante. O que eu entrego é seu site preparado para ser encontrado e entendido.",
+    "Hoje muita gente pergunta para a IA antes de chamar qualquer empresa. A Tessura organiza nome, cidade, serviços, telefone e as perguntas que seu cliente faz, em texto claro e também no código, para a máquina entender quem você é, onde fica e o que você faz. Sem promessa de primeiro lugar, porque isso ninguém honesto garante. O que a Tessura entrega é seu site preparado para ser encontrado e entendido.",
   ],
   [
     "Rápido de abrir",
@@ -125,46 +124,46 @@ export const deliverables = [
   ],
   [
     "Sem mensalidade de hospedagem",
-    "E você não precisa aprender painel nenhum. Precisou alterar, fala comigo e eu altero.",
+    "E você não precisa aprender painel nenhum. Precisou alterar, fala com a Tessura e a alteração é feita para você.",
   ],
   [
     "WhatsApp humano, sem robô",
-    "Seu cliente fala direto com você. E você fala direto comigo, que sou quem monta seu site.",
+    "Seu cliente fala direto com você. E você fala direto com a Tessura, sem robô no meio.",
   ],
   [
     "O site é seu",
-    "Domínio no seu nome e controle na sua mão, sem ficar refém de mim.",
+    "Domínio no seu nome e controle na sua mão, sem ficar refém da Tessura.",
   ],
 ];
 export const processSteps = [
-  ["Você chama no WhatsApp", "Me conta o que seu negócio vende."],
-  ["Eu monto a demonstração", "Você vê o site no celular antes de pagar."],
-  ["Você aprova e eu entrego", "O site entra no seu domínio."],
+  ["Você chama no WhatsApp", "Conta o que seu negócio vende."],
+  ["A Tessura monta a demonstração", "Você vê o site no celular antes de pagar."],
+  ["Você aprova e a Tessura entrega", "O site entra no seu domínio."],
 ];
 export const faqs = [
   [
     "Tem mensalidade?",
-    "Hospedagem não tem mensalidade no modelo que eu entrego. O domínio é renovado uma vez por ano no seu nome, pelo valor do registro.",
+    "Hospedagem não tem mensalidade no modelo que a Tessura entrega. O domínio é renovado uma vez por ano no seu nome, pelo valor do registro.",
   ],
   [
     "Preciso mandar texto pronto?",
-    "Não. Eu monto com suas fotos, seus serviços e os dados reais do seu negócio. Você só confere e me diz o que ajustar.",
+    "Não. A Tessura monta com suas fotos, seus serviços e os dados reais do seu negócio. Você só confere e diz o que ajustar.",
   ],
   [
-    "Você faz a demonstração antes de eu pagar?",
-    "Faço. Você vê o site no celular e só paga se gostar. A entrada só entra depois que você aprova a demonstração, nas opções de página única e institucional.",
+    "A demonstração é feita antes de eu pagar?",
+    "É feita. Você vê o site no celular e só paga se gostar. A entrada só entra depois que você aprova a demonstração, nas opções de página única e institucional.",
   ],
   [
     "O site fica no meu nome?",
-    "Fica. Domínio no seu nome e controle na sua mão, sem ficar refém de mim.",
+    "Fica. Domínio no seu nome e controle na sua mão, sem ficar refém da Tessura.",
   ],
   [
     "Quem altera o site depois?",
-    "Eu altero para você. Você não precisa aprender painel nem mexer em código.",
+    "A Tessura altera para você. Você não precisa aprender painel nem mexer em código.",
   ],
   [
     "Você garante primeiro lugar no Google ou indicação da IA?",
-    "Não garanto. Eu deixo o site configurado para ser encontrado e entendido, sem promessa de posição.",
+    "A Tessura não garante. O site fica configurado para ser encontrado e entendido, sem promessa de posição.",
   ],
   [
     "Serve para quem só tem Instagram?",

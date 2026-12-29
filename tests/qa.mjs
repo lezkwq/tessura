@@ -265,14 +265,14 @@ await check(
       .waitFor();
     const href = await page
       .getByRole("link", {
-        name: "Enviar para o WhatsApp do Leandro",
+        name: "Enviar para o WhatsApp da Tessura",
         exact: true,
       })
       .getAttribute("href");
     const u = new URL(href);
     assert.equal(u.pathname, "/5547991557148");
     const expected =
-      "Oi Leandro, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
+      "Oi, meu nome é Ana.\nMeu negócio é Espaço Jardim, de Belém, Pará.\nProcuro: Página única, R$ 997.\nHoje meu negócio está assim: Só tenho Instagram.\nSobre o investimento: Sim, quero ver a demonstração.\nVim pelo site tessura.com.br e quero conversar sobre meu site.";
     assert.equal(u.searchParams.get("text"), expected);
     await fs.writeFile(
       dir + "/mensagem-conferida.txt",
@@ -287,7 +287,7 @@ await check(
     const popupPromise = page.waitForEvent("popup");
     await page
       .getByRole("link", {
-        name: "Enviar para o WhatsApp do Leandro",
+        name: "Enviar para o WhatsApp da Tessura",
         exact: true,
       })
       .click();
@@ -425,7 +425,7 @@ await check(
         });
     }
     const html = await (await fetch(origin)).text();
-    assert(html.includes("Eu monto o site do seu negócio."));
+    assert(html.includes("A Tessura monta o site do seu negócio."));
     assert(html.includes("Trabalhos entregues"));
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
