@@ -425,7 +425,7 @@ await check(
         });
     }
     const html = await (await fetch(origin)).text();
-    assert(html.includes("A Tessura monta o site do seu negócio."));
+    assert(html.includes("Eu monto o site do seu negócio."));
     assert(html.includes("Trabalhos entregues"));
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],

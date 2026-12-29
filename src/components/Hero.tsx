@@ -105,7 +105,7 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title">
-            A Tessura monta o site do seu negócio. <span>Você só paga se gostar.</span>
+            Eu monto o site do seu negócio. <span>Você só paga se gostar.</span>
           </h1>
           <p className="lead-serif hero-support">
             Site feito para o celular, com seu cliente chamando direto no
