@@ -427,7 +427,7 @@ await check(
       );
       assert.equal(
         await page.locator('meta[property="og:image"]').getAttribute("content"),
-        "https://tessura.com.br/images/og-tessura.jpg",
+        "https://tessura.com.br/images/og-tessura-v2.jpg",
       );
       assert(
         (await page.locator("meta[name=description]").getAttribute("content"))

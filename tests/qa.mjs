@@ -433,7 +433,7 @@ await check(
     assert.equal(ld.telephone, "+5547991557148");
     assert.equal(ld.hasOfferCatalog.itemListElement.length, 3);
     for (const asset of [
-      "/images/og-tessura.jpg",
+      "/images/og-tessura-v2.jpg",
       "/favicon-32.png",
       "/images/projects/addsky-card.jpg",
     ]) {

@@ -62,7 +62,7 @@ await check("Avatar, Apple e favicons opacos; OG 1200×630", async () => {
     assert.equal(meta.height, size);
     assert.equal(meta.hasAlpha, false);
   }
-  const og = await sharp("public/images/og-tessura.jpg").metadata();
+  const og = await sharp("public/images/og-tessura-v2.jpg").metadata();
   assert.equal(og.width, 1200);
   assert.equal(og.height, 630);
   assert.equal(og.format, "jpeg");
@@ -172,7 +172,7 @@ await check(
       ])
         assert.equal(
           await page.locator(selector).getAttribute("content"),
-          "https://tessura.com.br/images/og-tessura.jpg",
+          "https://tessura.com.br/images/og-tessura-v2.jpg",
         );
       assert.equal(
         await page
@@ -209,7 +209,7 @@ await check(
       "/images/logo-tessura.png",
       "/images/logo-tessura-branca.png",
       "/images/avatar-tessura.png",
-      "/images/og-tessura.jpg",
+      "/images/og-tessura-v2.jpg",
       "/favicon-16.png",
       "/favicon-32.png",
       "/favicon-192.png",

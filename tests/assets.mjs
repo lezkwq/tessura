@@ -23,7 +23,7 @@ for (const id of ["sitio-paraiso", "addsky", "nos-trinks", "salao-jose-leal"])
       height: meta.height,
     });
   }
-const og = await sharp("public/images/og-tessura.jpg").metadata();
+const og = await sharp("public/images/og-tessura-v2.jpg").metadata();
 assert.equal(og.width, 1200);
 assert.equal(og.height, 630);
 const source = await fs.readFile("dist/index.html", "utf8");

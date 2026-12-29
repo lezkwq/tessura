@@ -86,9 +86,10 @@ for (const [route, { title, description }] of Object.entries(pages)) {
 }
 await fs.writeFile(
   "dist/robots.txt",
-  published
-    ? "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://tessura.com.br/sitemap.xml\n"
-    : "User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n",
+  "User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\n" +
+    (published
+      ? "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://tessura.com.br/sitemap.xml\n"
+      : "User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n"),
 );
 await fs.writeFile(
   "dist/sitemap.xml",
